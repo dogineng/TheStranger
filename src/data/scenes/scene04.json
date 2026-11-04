@@ -1,0 +1,95 @@
+{
+  "sceneId": "scene04",
+  "title": "법정과 재판",
+  "synopsis": "살인 행위 자체보다 어머니의 장례식 태도를 심판하는 사회적 시선과 법정",
+  "background": "/images/backgrounds/courtroom.jpg",
+  "bgm": null,
+  "nodes": [
+    {
+      "id": "node_01",
+      "type": "narration",
+      "speaker": "",
+      "text": "법정 안은 부채를 부치는 배심원들과 신문기자들로 가득 차 있었다. 사람들은 나를 흥미로운 구경거리처럼 쳐다보았다.",
+      "character": null,
+      "next": "node_02"
+    },
+    {
+      "id": "node_02",
+      "type": "dialogue",
+      "speaker": "검사",
+      "text": "재판장님! 피고인은 어머니의 시신 앞에서 눈물 한 방울 흘리지 않았고, 밀크커피를 마시며 담배를 피웠습니다. 이 자는 이미 영혼이 없는 괴물입니다!",
+      "character": {
+        "id": "prosecutor",
+        "image": "/images/characters/prosecutor-angry.png",
+        "position": "left"
+      },
+      "next": "node_03"
+    },
+    {
+      "id": "node_03",
+      "type": "dialogue",
+      "speaker": "변호인",
+      "text": "피고인을 기소한 죄목이 살인입니까, 아니면 어머니를 매장한 일입니까?",
+      "character": {
+        "id": "lawyer",
+        "image": "/images/characters/lawyer-neutral.png",
+        "position": "right"
+      },
+      "next": "node_04"
+    },
+    {
+      "id": "node_04",
+      "type": "choice",
+      "speaker": "관찰자 (학생)",
+      "text": "재판정 안에서 소외된 뫼르소의 모습을 바라보며...",
+      "choices": [
+        {
+          "text": "당사자인 뫼르소는 배제된 채 변호인과 검사만의 말싸움이 되어가는 상황에 주목한다.",
+          "nextNodeId": "node_05_a"
+        },
+        {
+          "text": "거짓 감정을 연기하지 않는다는 이유로 사회적 괴물로 몰아가는 시선에 주목한다.",
+          "nextNodeId": "node_05_b"
+        }
+      ]
+    },
+    {
+      "id": "node_05_a",
+      "type": "dialogue",
+      "speaker": "뫼르소",
+      "text": "사람들은 내 이야기를 하면서도 정작 내 의견은 묻지 않았다. 마치 나라는 존재가 이 자리에 없는 것만 같았다.",
+      "character": {
+        "id": "actor",
+        "image": "/images/characters/actor-thinking.png",
+        "position": "right"
+      },
+      "next": "node_06"
+    },
+    {
+      "id": "node_05_b",
+      "type": "dialogue",
+      "speaker": "뫼르소",
+      "text": "판사가 살해 동기를 물었을 때, 나는 태양 때문이었다고 말했다. 장내에서 웃음이 터져 나왔다. 나는 진실만을 말했을 뿐이다.",
+      "character": {
+        "id": "actor",
+        "image": "/images/characters/actor-neutral.png",
+        "position": "right"
+      },
+      "next": "node_06"
+    },
+    {
+      "id": "node_06",
+      "type": "narration",
+      "speaker": "",
+      "text": "모든 변론이 끝나고 판결을 앞둔 순간, 사람들의 눈빛은 나를 인간 사회 밖으로 추방하겠다는 확신으로 가득 차 있었다.",
+      "character": null,
+      "next": "node_end"
+    },
+    {
+      "id": "node_end",
+      "type": "scene_end",
+      "transition": "clapperboard",
+      "nextStep": "ai_chat"
+    }
+  ]
+}

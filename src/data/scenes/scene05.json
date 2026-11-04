@@ -1,0 +1,85 @@
+{
+  "sceneId": "scene05",
+  "title": "법정과 마지막 선택",
+  "synopsis": "치열한 재판 과정의 끝, 사형 선고와 뫼르소의 마지막 인식",
+  "background": "/images/backgrounds/courtroom.jpg",
+  "bgm": null,
+  "nodes": [
+    {
+      "id": "node_01",
+      "type": "narration",
+      "speaker": "",
+      "text": "법정 안의 열기는 모래사장만큼이나 뜨거웠고, 방청석의 사람들은 숨을 죽인 채 피고인석을 응시하고 있었다.",
+      "character": null,
+      "next": "node_02"
+    },
+    {
+      "id": "node_02",
+      "type": "dialogue",
+      "speaker": "검사",
+      "text": "피고인은 어머니의 장례식 날 밀크커피를 마시고 담배를 피웠습니다. 이 자는 이미 마음속으로 어머니를 매장한 파렴치한 범죄자입니다!",
+      "character": {
+        "id": "prosecutor",
+        "image": "/images/characters/prosecutor-angry.png",
+        "position": "left"
+      },
+      "next": "node_03"
+    },
+    {
+      "id": "node_03",
+      "type": "dialogue",
+      "speaker": "변호인",
+      "text": "재판장님, 이 재판은 살인 사건을 다루는 곳입니까, 아니면 한 인간의 평소 효심을 심판하는 자리입니까?",
+      "character": {
+        "id": "lawyer",
+        "image": "/images/characters/lawyer-neutral.png",
+        "position": "right"
+      },
+      "next": "node_04"
+    },
+    {
+      "id": "node_04",
+      "type": "narration",
+      "speaker": "",
+      "text": "검사의 논고와 변호인의 변론이 모두 끝났다. 법정에 무거운 침묵이 흐르고, 재판장이 최종 판결문을 손에 든 채 자리에서 일어섰다.",
+      "character": null,
+      "next": "node_spoiler_gate"
+    },
+    {
+      "id": "node_spoiler_gate",
+      "type": "spoiler_gate",
+      "warningTitle": "스포일러 주의 (사형 선고 및 최종 결말 안내)",
+      "warningMessage": "재판의 최종 판결(사형 선고 여부)과 그에 따른 소설의 마지막 결말이 곧 공개됩니다. 원작의 결말을 아직 직접 읽지 않았거나 결과를 미리 알고 싶지 않다면, 판결이 내려지기 전 여기서 멈추고 지금까지의 생각만을 정리할 수 있습니다.",
+      "continueButtonText": "최종 판결과 결말까지 지켜보기",
+      "exitButtonText": "여기서 멈추고 지금까지의 감상 기록하기",
+      "continueNext": "node_05_sentence",
+      "earlyExitCheckpoint": "after_scene05_early"
+    },
+    {
+      "id": "node_05_sentence",
+      "type": "dialogue",
+      "speaker": "재판장",
+      "text": "프랑스 인민의 이름으로 피고인 뫼르소에게 공공 광장에서 목을 베는 형벌에 처할 것을 선고한다.",
+      "character": {
+        "id": "judge",
+        "image": "/images/characters/judge-strict.png",
+        "position": "center"
+      },
+      "next": "node_06_prison_monologue"
+    },
+    {
+      "id": "node_06_prison_monologue",
+      "type": "narration",
+      "speaker": "",
+      "text": "사제가 찾아와 영혼의 구원을 청하라고 강요했을 때, 나는 분노를 터뜨렸다. 그 누구도 나를 대신해 울어줄 권리는 없다. 나는 마침내 세계의 정다운 무관심에 마음을 열었다.",
+      "character": null,
+      "next": "node_end"
+    },
+    {
+      "id": "node_end",
+      "type": "scene_end",
+      "transition": "clapperboard",
+      "nextStep": "ai_chat"
+    }
+  ]
+}

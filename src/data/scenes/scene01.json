@@ -1,0 +1,99 @@
+{
+  "sceneId": "scene01",
+  "title": "어머니의 장례식",
+  "synopsis": "알제에서 마렝고 양로원까지의 여정, 그리고 장례식에서의 담담한 태도",
+  "background": "/images/backgrounds/funeral.jpg",
+  "bgm": null,
+  "nodes": [
+    {
+      "id": "node_01",
+      "type": "narration",
+      "speaker": "",
+      "text": "오늘, 어머니가 돌아가셨다. 아니, 어쩌면 어제였는지도 모른다.",
+      "character": null,
+      "next": "node_02"
+    },
+    {
+      "id": "node_02",
+      "type": "narration",
+      "speaker": "",
+      "text": "양로원으로부터 전보를 받았다. '모친 사망. 내일 매장. 삼가 조의를 표함.' 그것만으로는 아무것도 알 수 없었다.",
+      "character": null,
+      "next": "node_03"
+    },
+    {
+      "id": "node_03",
+      "type": "dialogue",
+      "speaker": "양로원 원장",
+      "text": "어머님께서는 이곳 친구분들과 잘 지내셨습니다. 장례는 오후 두 시에 치러질 예정입니다.",
+      "character": {
+        "id": "director",
+        "image": "/images/characters/director-neutral.png",
+        "position": "left"
+      },
+      "next": "node_04"
+    },
+    {
+      "id": "node_04",
+      "type": "dialogue",
+      "speaker": "뫼르소",
+      "text": "밀크커피 한 잔 주시겠습니까? 담배도 한 대 피우고 싶군요.",
+      "character": {
+        "id": "actor",
+        "image": "/images/characters/actor-neutral.png",
+        "position": "right"
+      },
+      "next": "node_05"
+    },
+    {
+      "id": "node_05",
+      "type": "choice",
+      "speaker": "관찰자 (학생)",
+      "text": "어머니의 관 옆에서 담배를 피우는 뫼르소를 보며...",
+      "choices": [
+        {
+          "text": "어머니의 얼굴을 마지막으로 확인하지 않는 뫼르소의 시선을 관찰한다.",
+          "nextNodeId": "node_06_a"
+        },
+        {
+          "text": "장례식장 안을 짓누르는 참을 수 없는 더위와 피로감에 집중한다.",
+          "nextNodeId": "node_06_b"
+        }
+      ]
+    },
+    {
+      "id": "node_06_a",
+      "type": "narration",
+      "speaker": "",
+      "text": "뫼르소는 관 덮개를 열어드릴까요라는 문지기의 질문에 '아니요'라고 담담히 답했다. 그는 슬픔을 억지로 꾸며내려 하지 않았다.",
+      "character": null,
+      "next": "node_07"
+    },
+    {
+      "id": "node_06_b",
+      "type": "narration",
+      "speaker": "",
+      "text": "눈부신 햇살과 찌는 듯한 열기만이 뫼르소의 온 감각을 짓누르고 있었다. 그에게는 슬픔보다 육체적 피로가 먼저였다.",
+      "character": null,
+      "next": "node_07"
+    },
+    {
+      "id": "node_07",
+      "type": "dialogue",
+      "speaker": "뫼르소",
+      "text": "장례가 끝나면 알제로 돌아가 잠을 푹 잘 수 있겠지. 변한 것은 아무것도 없다.",
+      "character": {
+        "id": "actor",
+        "image": "/images/characters/actor-neutral.png",
+        "position": "right"
+      },
+      "next": "node_end"
+    },
+    {
+      "id": "node_end",
+      "type": "scene_end",
+      "transition": "clapperboard",
+      "nextStep": "ai_chat"
+    }
+  ]
+}
