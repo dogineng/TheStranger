@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --cinema-bg: #0a0c10;
+    --cinema-surface: #11151c;
+    --cinema-card: #171d26;
+    --cinema-border: #212936;
+    --cinema-text: #f1f5f9;
+    --cinema-gold: #e5a93c;
+  }
+
+  body {
+    background-color: var(--cinema-bg);
+    color: var(--cinema-text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* 시네마틱 레터박스 및 필름 그레인 효과 */
+.film-vignette {
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.85);
+}
+
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* 텍스트 줄바꿈 및 한글 가독성 */
+.text-balance-ko {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 커스텀 슬림 스크롤바 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0c10;
+}
+::-webkit-scrollbar-thumb {
+  background: #212936;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e5a93c;
+}
