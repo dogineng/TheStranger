@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "validate:content": "node scripts/validateContent.js",
-    "generate:assets": "node scripts/generatePlaceholderAssets.js"
+    "generate:assets": "node scripts/generatePlaceholderAssets.js",
+    "test:playthrough": "node scripts/testPlaythrough.js"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
