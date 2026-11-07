@@ -39,7 +39,7 @@ export default function ChatHistory({ messages = [], isLoading = false }) {
                 {isActor ? (
                   <span className="text-cinema-gold flex items-center gap-1">
                     <Sparkles className="w-3 h-3" />
-                    <span>배우 민우</span>
+                    <span>뫼르소 역 배우</span>
                   </span>
                 ) : (
                   <span className="text-cyan-400">나 (관찰자)</span>

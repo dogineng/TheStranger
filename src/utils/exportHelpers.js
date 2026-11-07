@@ -101,9 +101,26 @@ export async function exportToImageCard({
   answers = {},
   freeNotes = ''
 }) {
-  const canvas = document.createElement('canvas');
   const width = 1200;
-  const height = 1600;
+  // 내용 길이에 맞춰 높이를 먼저 계산 (잘림 방지)
+  const measureCanvas = document.createElement('canvas');
+  const mctx = measureCanvas.getContext('2d');
+  const contentWidthM = width - 200;
+  let estimatedHeight = 420; // 헤더 + 여백
+  questions.forEach((q) => {
+    mctx.font = 'bold 24px -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif';
+    const qLines = wrapCanvasText(mctx, q.text, contentWidthM - 60);
+    mctx.font = '20px "Nanum Myeongjo", Batang, serif';
+    const ansText = answers[q.id]?.trim() || '(답변을 작성하지 않았습니다)';
+    const aLines = wrapCanvasText(mctx, `"${ansText}"`, contentWidthM - 40);
+    estimatedHeight += qLines.length * 34 + 15 + aLines.length * 30 + 30 + 40;
+  });
+  mctx.font = '19px -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif';
+  const noteLinesM = wrapCanvasText(mctx, freeNotes.trim() || '(남겨진 자유 메모가 없습니다)', contentWidthM - 40);
+  estimatedHeight += 35 + noteLinesM.length * 28 + 30 + 220; // 메모 박스 + 푸터 여백
+  const height = Math.max(1600, Math.ceil(estimatedHeight));
+
+  const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
@@ -161,7 +178,7 @@ export async function exportToImageCard({
 
   ctx.textAlign = 'left';
 
-  questions.slice(0, 3).forEach((q, idx) => {
+  questions.forEach((q, idx) => {
     // Q 배지 및 질문
     ctx.fillStyle = '#e5a93c';
     ctx.font = 'bold 24px -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif';
@@ -196,28 +213,26 @@ export async function exportToImageCard({
     currentY += boxHeight + 40;
   });
 
-  // 5. 자유 메모 렌더링
-  if (currentY < height - 250) {
-    ctx.fillStyle = '#38bdf8';
-    ctx.font = 'bold 22px -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif';
-    ctx.fillText('나의 자유 감상 메모', 100, currentY);
-    currentY += 35;
+  // 5. 자유 메모 렌더링 (줄 수 제한 없이 전체 출력)
+  ctx.fillStyle = '#38bdf8';
+  ctx.font = 'bold 22px -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif';
+  ctx.fillText('나의 자유 감상 메모', 100, currentY);
+  currentY += 35;
 
-    const notesText = freeNotes.trim() || '(남겨진 자유 메모가 없습니다)';
-    ctx.font = '19px -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif';
-    const noteLines = wrapCanvasText(ctx, notesText, contentWidth - 40);
-    const noteBoxHeight = Math.min(noteLines.length * 28 + 30, height - currentY - 140);
+  const notesText = freeNotes.trim() || '(남겨진 자유 메모가 없습니다)';
+  ctx.font = '19px -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif';
+  const noteLines = wrapCanvasText(ctx, notesText, contentWidth - 40);
+  const noteBoxHeight = noteLines.length * 28 + 30;
 
-    ctx.fillStyle = '#171d26';
-    ctx.fillRect(100, currentY, contentWidth, noteBoxHeight);
-    ctx.strokeStyle = '#273344';
-    ctx.strokeRect(100, currentY, contentWidth, noteBoxHeight);
+  ctx.fillStyle = '#171d26';
+  ctx.fillRect(100, currentY, contentWidth, noteBoxHeight);
+  ctx.strokeStyle = '#273344';
+  ctx.strokeRect(100, currentY, contentWidth, noteBoxHeight);
 
-    ctx.fillStyle = freeNotes.trim() ? '#e2e8f0' : '#64748b';
-    noteLines.slice(0, 5).forEach((line, lIdx) => {
-      ctx.fillText(line, 120, currentY + 28 + lIdx * 28);
-    });
-  }
+  ctx.fillStyle = freeNotes.trim() ? '#e2e8f0' : '#64748b';
+  noteLines.forEach((line, lIdx) => {
+    ctx.fillText(line, 120, currentY + 28 + lIdx * 28);
+  });
 
   // 6. 하단 푸터
   ctx.textAlign = 'center';

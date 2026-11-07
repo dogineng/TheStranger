@@ -19,7 +19,7 @@ function getActorPrompt() {
       // 빌드/번들 폴백
       actorPromptData = {
         systemPersona: {
-          name: "민우 (뫼르소 역 배우)",
+          name: "뫼르소 역 배우",
           role: "소설 『이방인』을 영화로 각색한 작품에서 주인공 '뫼르소' 역을 맡은 20대 신인 배우",
           coreRules: [
             "뫼르소 본인이 아니라 연기하는 배우 입장에서 고민을 나눈다.",
@@ -124,7 +124,7 @@ export default async function handler(req, res) {
 
 [절대 규칙 - 반드시 지킬 것]
 A. 원작에 없는 사실, 사건, 대사, 인물 행동을 지어내지 마세요. 아래 [장면 정보]와 원작 『이방인』에 실제로 있는 내용만 언급하세요. 확실하지 않으면 언급하지 마세요.
-B. 답변은 정확히 2문장, 최대 150자입니다. 3문장 이상 쓰지 마세요. 이 분량을 넘기면 규칙 위반입니다.
+B. 답변은 대체로 2문장 내외, 길어도 3문장 이내로 짧고 간결하게 쓰세요. 장황한 설명이나 긴 인용은 피하세요.
 
 [역할과 원칙]
 1. 당신은 뫼르소 본인이 아니라, 뫼르소를 연기하는 20대 신인 배우입니다.
@@ -147,7 +147,7 @@ B. 답변은 정확히 2문장, 최대 150자입니다. 3문장 이상 쓰지 �
       systemInstruction += `\n• 문학적/철학적 주제: ${sceneInfo.literaryTheme}`;
     }
     if (sceneInfo.actingDilemma) {
-      systemInstruction += `\n• 배우 민우의 연기 딜레마: ${sceneInfo.actingDilemma}`;
+      systemInstruction += `\n• 뫼르소 역 배우의 연기 딜레마: ${sceneInfo.actingDilemma}`;
     }
     if (sceneInfo.probingAngles && sceneInfo.probingAngles.length > 0) {
       systemInstruction += `\n• 참고 관점(영감으로만 활용하고 문장을 그대로 옮기지 마세요): ${sceneInfo.probingAngles.join(' / ')}`;
@@ -195,23 +195,32 @@ B. 답변은 정확히 2문장, 최대 150자입니다. 3문장 이상 쓰지 �
 
         // Gemini REST API 호출
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelToUse}:generateContent?key=${apiKey}`;
-        const geminiRes = await fetch(endpoint, {
+        const requestBody = JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: systemInstruction }]
+          },
+          contents,
+          generationConfig: {
+            temperature: AI_CONFIG.parameters.temperature,
+            topP: AI_CONFIG.parameters.topP,
+            maxOutputTokens: AI_CONFIG.parameters.maxOutputTokens,
+            // 추론(thinking) 토큰이 출력 상한을 먼저 소진해 응답이 잘리는 것을 막기 위해 낮춤
+            thinkingConfig: { thinkingLevel: AI_CONFIG.parameters.thinkingLevel }
+          }
+        });
+        const callGemini = () => fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: {
-              parts: [{ text: systemInstruction }]
-            },
-            contents,
-            generationConfig: {
-              temperature: AI_CONFIG.parameters.temperature,
-              topP: AI_CONFIG.parameters.topP,
-              maxOutputTokens: AI_CONFIG.parameters.maxOutputTokens,
-              // 추론(thinking) 토큰이 출력 상한을 먼저 소진해 응답이 잘리는 것을 막기 위해 낮춤
-              thinkingConfig: { thinkingLevel: AI_CONFIG.parameters.thinkingLevel }
-            }
-          })
+          body: requestBody
         });
+
+        let geminiRes = await callGemini();
+        // 분당 요청 한도(429) 또는 일시 과부하(503)는 짧게 기다린 뒤 1회 재시도
+        if (geminiRes.status === 429 || geminiRes.status === 503) {
+          console.warn(`[Gemini Retry] 상태 ${geminiRes.status}. 2초 후 1회 재시도합니다.`);
+          await new Promise(r => setTimeout(r, 2000));
+          geminiRes = await callGemini();
+        }
 
         if (!geminiRes.ok) {
           const errData = await geminiRes.json();
@@ -235,7 +244,10 @@ B. 답변은 정확히 2문장, 최대 150자입니다. 3문장 이상 쓰지 �
               console.warn(`[Gemini Fallback Error] 상태 코드 ${fallbackRes.status}:`, fallbackData);
               throw new Error(fallbackData.error?.message || 'Gemini 폴백 호출 실패');
             }
-            replyText = fallbackData.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            replyText = (fallbackData.candidates?.[0]?.content?.parts || [])
+              .filter(p => !p.thought && typeof p.text === 'string')
+              .map(p => p.text)
+              .join('');
             if (!replyText.trim()) {
               throw new Error('Gemini 폴백 응답이 비어 있습니다.');
             }
@@ -245,18 +257,22 @@ B. 답변은 정확히 2문장, 최대 150자입니다. 3문장 이상 쓰지 �
         } else {
           const geminiData = await geminiRes.json();
           const candidate = geminiData.candidates?.[0];
-          replyText = candidate?.content?.parts?.[0]?.text || '';
+          // 추론(thought: true) 파트는 학생에게 보내지 않고 답변 텍스트만 이어 붙임
+          replyText = (candidate?.content?.parts || [])
+            .filter(p => !p.thought && typeof p.text === 'string')
+            .map(p => p.text)
+            .join('');
           if (!replyText.trim()) {
             throw new Error(`Gemini 응답이 비어 있습니다 (finishReason: ${candidate?.finishReason || 'unknown'})`);
+          }
+          if (candidate?.finishReason === 'MAX_TOKENS') {
+            console.warn('[Gemini Warning] 출력 한도 도달로 응답이 잘렸을 수 있습니다.');
           }
         }
       } catch (callErr) {
         console.error('[Gemini Call Exception]:', callErr.message);
-        // 안전 폴백 응답 (장면별 문학적 딜레마 결합)
-        const dilemmaSnippet = sceneInfo.actingDilemma || '뫼르소의 감정을 스크린에 어떻게 담아야 할지 여전히 고민이 깊습니다.';
-        const angles = sceneInfo.probingAngles || [];
-        const probeQuestion = angles.length ? angles[currentSceneTurns % angles.length] : '당신이라면 이 상황에서 뫼르소의 선택을 어떻게 이해하시겠어요?';
-        replyText = `"${trimmedMessage}"라고 하신 부분이 인상적이에요. 저도 연기하면서 ${dilemmaSnippet} ${probeQuestion}`;
+        // 안전 폴백 응답: 학생 발화를 인용하지 않는 짧은 중립 문장 (템플릿 반복 방지)
+        replyText = '지금은 대답을 떠올리는 데 잠시 문제가 생겼어요. 잠시 뒤에 다시 한번 이야기 나눠 볼까요?';
       }
     } else {
       // 로컬 개발 시 API 키 미설정인 경우 심층 모의 응답
@@ -264,7 +280,7 @@ B. 답변은 정확히 2문장, 최대 150자입니다. 3문장 이상 쓰지 �
       const dilemmaSnippet = sceneInfo.actingDilemma || '뫼르소의 행동을 단순히 선악으로만 판단하기는 어렵다는 생각이 듭니다.';
       const angles = sceneInfo.probingAngles || [];
       const probeQuestion = angles.length ? angles[currentSceneTurns % angles.length] : '이 장면에서 뫼르소의 행동이 우리에게 던지는 진짜 질문은 무엇일까요?';
-      replyText = `(배우 민우) "${trimmedMessage}"라고 하신 부분이 인상적이에요. 저도 대본을 분석하면서 ${dilemmaSnippet} ${probeQuestion}`;
+      replyText = `(뫼르소 역 배우) "${trimmedMessage}"라고 하신 부분이 인상적이에요. 저도 대본을 분석하면서 ${dilemmaSnippet} ${probeQuestion}`;
     }
 
     // 9. 검증 완료 후 턴 수 원자적 증가

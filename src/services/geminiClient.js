@@ -76,7 +76,7 @@ export async function sendActorMessage({
 
     return {
       success: true,
-      reply: `(배우 민우) "${userMessage}"라고 하신 부분이 인상적이에요. 저도 대본을 연구하면서 ${dilemmaSnippet} ${probeQuestion}`,
+      reply: `(뫼르소 역 배우) "${userMessage}"라고 하신 부분이 인상적이에요. 저도 대본을 연구하면서 ${dilemmaSnippet} ${probeQuestion}`,
       currentSceneTurns: 1,
       maxTurnsPerScene: 5
     };

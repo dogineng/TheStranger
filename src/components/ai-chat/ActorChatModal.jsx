@@ -86,7 +86,17 @@ export default function ActorChatModal({
   const isLimitReached = sceneTurns >= maxSceneTurns;
 
   return (
-    <div className="relative w-full h-[620px] sm:h-[680px] max-w-4xl mx-auto rounded-2xl overflow-hidden bg-cinema-900 border border-cinema-750 shadow-2xl flex flex-col justify-between">
+    <div className="w-full max-w-7xl mx-auto flex items-end gap-6">
+    {/* 왼쪽: 뫼르소 역 배우 스탠딩 이미지 */}
+    <div className="hidden md:flex w-[38%] shrink-0 h-[700px] sm:h-[760px] items-end justify-center pointer-events-none">
+      <img
+        src="/images/characters/actor-minu.png"
+        alt="뫼르소 역 배우"
+        className="h-full w-auto max-w-full object-contain drop-shadow-2xl"
+      />
+    </div>
+    {/* 오른쪽: 대화창 */}
+    <div className="relative flex-1 min-w-0 h-[620px] sm:h-[680px] rounded-2xl overflow-hidden bg-cinema-900 border border-cinema-750 shadow-2xl flex flex-col justify-between">
       {/* 1. 상단 배우 분장실 헤더 바 */}
       <div className="p-4 sm:p-5 bg-cinema-950/90 border-b border-cinema-800 flex items-center justify-between z-10 backdrop-blur-md">
         <div className="flex items-center gap-3">
@@ -96,7 +106,7 @@ export default function ActorChatModal({
           <div>
             <div className="flex items-center gap-2">
               <span className="font-serif font-bold text-sm sm:text-base text-white">
-                민우 (뫼르소 역 배우) 와의 대화
+                뫼르소 역 배우와의 대화
               </span>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold">
                 대기실
@@ -137,6 +147,8 @@ export default function ActorChatModal({
         isLimitReached={isLimitReached}
         turnNotice={turnNotice}
       />
+    </div>
+
     </div>
   );
 }

@@ -19,6 +19,16 @@ export default function IntroScreen({ onStartFirstScene, onBack }) {
           </p>
         </div>
 
+        {/* 플레이어 상황 설명 */}
+        <div className="p-4 sm:p-5 rounded-xl bg-cinema-900/90 border border-cinema-800 space-y-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed font-sans text-balance-ko">
+          <p>
+            당신은 영화 제작 실습에 참여한 학생입니다. 이번 실습에서는 소설 『이방인』을 영화로 촬영하는 현장을 직접 관찰하고 기록하는 역할을 맡았습니다.
+          </p>
+          <p>
+            촬영이 끝날 때마다 뫼르소 역을 맡은 배우와 함께 캐릭터를 분석하는 대화를 나눕니다. 배우는 연기하며 느낀 고민을 먼저 꺼낼 것이고, 당신은 그 고민에 대한 자신의 해석을 들려주면 됩니다.
+          </p>
+        </div>
+
         {/* 3대 핵심 참여 원칙 카드 */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           {/* 1. 관찰 */}
