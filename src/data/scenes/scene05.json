@@ -1,38 +1,34 @@
 {
   "sceneId": "scene05",
-  "title": "법정과 마지막 선택",
-  "synopsis": "치열한 재판 과정의 끝, 사형 선고와 뫼르소의 마지막 인식",
-  "background": "/images/backgrounds/courtroom.jpg",
+  "title": "독방과 마지막 순간",
+  "synopsis": "사형을 선고받은 뫼르소가 감옥 독방에서 사제와 마주하고, 세상의 무관심을 받아들이는 마지막 시간",
+  "background": "/images/backgrounds/prison.png",
   "bgm": null,
   "nodes": [
     {
       "id": "node_01",
       "type": "narration",
       "speaker": "",
-      "text": "법정 안의 열기는 모래사장만큼이나 뜨거웠고, 방청석의 사람들은 숨을 죽인 채 피고인석을 응시하고 있었다.",
+      "text": "사형을 선고받은 뫼르소는 감옥으로 돌아온다. 이제 그의 앞에는 죽음이라는 피할 수 없는 현실이 놓여 있다. 그는 사형 집행이 언제 이루어질지, 혹시 항소를 통해 판결이 바뀔 수 있을지 생각한다.",
       "character": null,
       "next": "node_02"
     },
     {
       "id": "node_02",
-      "type": "dialogue",
-      "speaker": "검사",
-      "text": "피고인은 어머니의 장례식 날 밀크커피를 마시고 담배를 피웠습니다. 이 자는 이미 마음속으로 어머니를 매장한 파렴치한 범죄자입니다!",
-      "character": {
-        "id": "prosecutor",
-        "image": "/images/characters/prosecutor-angry.png",
-        "position": "left"
-      },
+      "type": "narration",
+      "speaker": "",
+      "text": "처음에는 자신의 처지를 받아들이기 어렵다. 사형 집행이 이루어지는 순간을 상상하고, 그날이 오지 않도록 할 방법은 없는지 고민한다. 항소가 받아들여질 가능성도 생각해 보지만, 결국 자신이 죽음을 피할 수 있을지 확신할 수 없다.",
+      "character": null,
       "next": "node_03"
     },
     {
       "id": "node_03",
       "type": "dialogue",
-      "speaker": "변호인",
-      "text": "재판장님, 이 재판은 살인 사건을 다루는 곳입니까, 아니면 한 인간의 평소 효심을 심판하는 자리입니까?",
+      "speaker": "뫼르소",
+      "text": "나는 항소가 받아들여지기를 바랐다. 하지만 아무리 생각해도 결과를 알 수 없었다. 희망을 품으려 할수록 오히려 그 가능성에 매달리게 되었다.",
       "character": {
-        "id": "lawyer",
-        "image": "/images/characters/lawyer-neutral.png",
+        "id": "actor",
+        "image": "/images/characters/meursault-prisoner.png",
         "position": "right"
       },
       "next": "node_04"
@@ -41,27 +37,183 @@
       "id": "node_04",
       "type": "narration",
       "speaker": "",
-      "text": "검사의 논고와 변호인의 변론이 모두 끝났다. 법정에 무거운 침묵이 흐르고, 재판장이 최종 판결문을 손에 든 채 자리에서 일어섰다.",
+      "text": "감옥에서의 시간은 이전과 다르게 흐른다. 바깥세상과 단절된 방 안에서 뫼르소는 매일 같은 공간을 바라본다. 처음에는 답답함을 견디기 어려웠지만, 점차 작은 기억들을 떠올리며 시간을 보낸다.",
       "character": null,
-      "next": "node_05_sentence"
+      "next": "node_05"
     },
     {
-      "id": "node_05_sentence",
-      "type": "dialogue",
-      "speaker": "재판장",
-      "text": "프랑스 인민의 이름으로 피고인 뫼르소에게 공공 광장에서 목을 베는 형벌에 처할 것을 선고한다.",
-      "character": {
-        "id": "judge",
-        "image": "/images/characters/judge-strict.png",
-        "position": "center"
-      },
-      "next": "node_06_prison_monologue"
-    },
-    {
-      "id": "node_06_prison_monologue",
+      "id": "node_05",
       "type": "narration",
       "speaker": "",
-      "text": "사제가 찾아와 영혼의 구원을 청하라고 강요했을 때, 나는 분노를 터뜨렸다. 그 누구도 나를 대신해 울어줄 권리는 없다. 나는 마침내 세계의 정다운 무관심에 마음을 열었다.",
+      "text": "예전에 살던 방, 거리의 풍경, 바다에서 수영하던 순간, 마리와 함께했던 시간들이 떠오른다. 그는 자신이 살아온 날들을 하나씩 되짚는다. 그리고 감옥 안에서도 사람은 결국 주어진 시간에 적응하게 된다는 사실을 깨닫는다.",
+      "character": null,
+      "next": "node_06"
+    },
+    {
+      "id": "node_06",
+      "type": "dialogue",
+      "speaker": "사제",
+      "text": "방문입니다.",
+      "character": {
+        "id": "priest",
+        "image": "/images/characters/priest.png",
+        "position": "left"
+      },
+      "next": "node_07"
+    },
+    {
+      "id": "node_07",
+      "type": "narration",
+      "speaker": "",
+      "text": "어느 날 사제가 뫼르소를 찾아온다. 사제는 그에게 신을 믿고 죄를 뉘우치며 마지막 순간을 준비하라고 권한다. 죽음을 앞둔 사람에게 종교가 위안이 될 수 있다고 생각한 것이다.",
+      "character": null,
+      "next": "node_08"
+    },
+    {
+      "id": "node_08",
+      "type": "dialogue",
+      "speaker": "사제",
+      "text": "아직 늦지 않았습니다. 신에게 마음을 열고 용서를 구하십시오. 죽음 앞에서 당신을 도와줄 수 있는 것은 신앙입니다.",
+      "character": {
+        "id": "priest",
+        "image": "/images/characters/priest.png",
+        "position": "left"
+      },
+      "next": "node_09"
+    },
+    {
+      "id": "node_09",
+      "type": "dialogue",
+      "speaker": "뫼르소",
+      "text": "나는 신을 믿지 않습니다. 믿지 않는 것을 믿는 척할 생각도 없습니다.",
+      "character": {
+        "id": "actor",
+        "image": "/images/characters/meursault-prisoner.png",
+        "position": "right"
+      },
+      "next": "node_10"
+    },
+    {
+      "id": "node_10",
+      "type": "narration",
+      "speaker": "",
+      "text": "사제는 뫼르소가 마음을 바꾸기를 바라며 계속해서 신앙에 대해 이야기한다. 하지만 뫼르소는 자신의 생각을 바꿀 의지가 없다. 그는 죽음이 두렵지 않은 것은 아니지만, 그렇다고 자신이 믿지 않는 신에게 구원을 요청하고 싶지도 않다.",
+      "character": null,
+      "next": "node_11"
+    },
+    {
+      "id": "node_11",
+      "type": "dialogue",
+      "speaker": "사제",
+      "text": "당신도 언젠가는 신의 존재를 깨닫게 될 것입니다. 지금이라도 마음을 바꿀 수 있습니다.",
+      "character": {
+        "id": "priest",
+        "image": "/images/characters/priest.png",
+        "position": "left"
+      },
+      "next": "node_12"
+    },
+    {
+      "id": "node_12",
+      "type": "dialogue",
+      "speaker": "뫼르소",
+      "text": "왜 자꾸 내가 원하는 것과 다른 이야기를 하는 겁니까? 나는 내 삶과 죽음에 대해 이미 생각하고 있습니다!",
+      "character": {
+        "id": "actor",
+        "image": "/images/characters/meursault-prisoner.png",
+        "position": "right"
+      },
+      "next": "node_13"
+    },
+    {
+      "id": "node_13",
+      "type": "narration",
+      "speaker": "",
+      "text": "어느새 뫼르소는 사제에게 격렬하게 반응하고 있다. 고함을 지르며 사제의 멱살을 잡았다. 그는 자신이 살아온 삶과 앞으로 맞이할 죽음에 대해 다른 사람이 정해 놓은 의미를 받아들이고 싶지 않다고 말한다.",
+      "character": null,
+      "next": "node_14"
+    },
+    {
+      "id": "node_14",
+      "type": "dialogue",
+      "speaker": "뫼르소",
+      "text": "나는 내가 살아온 방식대로 살아왔습니다! 죽음이 다가온다고 해서 갑자기 다른 사람이 될 수는 없습니다!",
+      "character": {
+        "id": "actor",
+        "image": "/images/characters/meursault-prisoner.png",
+        "position": "right"
+      },
+      "next": "node_15"
+    },
+    {
+      "id": "node_15",
+      "type": "narration",
+      "speaker": "",
+      "text": "사제가 떠난 뒤, 뫼르소는 홀로 남는다. 한동안 감정이 가라앉지 않지만, 이내 자신이 무엇 때문에 그렇게 화를 냈는지 생각한다. 그리고 자신에게 남은 시간이 얼마나 되든, 그것은 결국 자신이 살아온 삶의 일부라는 사실을 받아들이기 시작한다.",
+      "character": null,
+      "next": "node_16"
+    },
+    {
+      "id": "node_16",
+      "type": "narration",
+      "speaker": "",
+      "text": "밤이 깊어 간다. 뫼르소는 감옥의 작은 창문 너머로 바깥을 바라본다. 죽음은 누구에게나 찾아오는 것이며, 자신도 예외가 아니라는 사실을 생각한다.",
+      "character": null,
+      "next": "node_17"
+    },
+    {
+      "id": "node_17",
+      "type": "narration",
+      "speaker": "",
+      "text": "그는 지금까지 자신이 살아온 삶을 돌아본다. 어머니의 죽음, 마리와의 만남, 해변에서 벌어진 사건, 재판과 사형 선고까지. 그 모든 일이 이미 지나갔고, 이제 되돌릴 수 없다는 사실을 받아들인다.",
+      "character": null,
+      "next": "node_18"
+    },
+    {
+      "id": "node_18",
+      "type": "dialogue",
+      "speaker": "뫼르소",
+      "text": "사람들은 누구나 언젠가는 죽는다. 내가 내일 죽든, 더 오랜 시간이 지난 뒤에 죽든 결국 달라지는 것은 없었다.",
+      "character": {
+        "id": "actor",
+        "image": "/images/characters/meursault-prisoner.png",
+        "position": "right"
+      },
+      "next": "node_19"
+    },
+    {
+      "id": "node_19",
+      "type": "narration",
+      "speaker": "",
+      "text": "뫼르소는 세상이 자신에게 특별한 의미를 주거나, 자신의 삶을 설명해 주어야 할 의무는 없다고 생각한다. 세상은 그저 존재하고, 사람들은 그 안에서 각자의 삶을 살아간다. 세상이 자신에게 무관심하다는 사실을 더 이상 원망하지 않게 된다.",
+      "character": null,
+      "next": "node_20"
+    },
+    {
+      "id": "node_20",
+      "type": "narration",
+      "speaker": "",
+      "text": "오히려 그는 자신과 세상이 서로 특별한 의미를 주고받지 않는다는 사실을 받아들이며 묘한 평온함을 느낀다. 그리고 마지막 순간에 자신을 찾아올 사람들을 떠올린다.",
+      "character": null,
+      "next": "node_21"
+    },
+    {
+      "id": "node_21",
+      "type": "dialogue",
+      "speaker": "뫼르소",
+      "text": "마지막 날에는 많은 사람들이 나를 보러 왔으면 좋겠다. 그리고 그들이 나를 미워하는 목소리로 맞아 주었으면 좋겠다.",
+      "character": {
+        "id": "actor",
+        "image": "/images/characters/meursault-prisoner.png",
+        "position": "right"
+      },
+      "next": "node_22"
+    },
+    {
+      "id": "node_22",
+      "type": "narration",
+      "speaker": "",
+      "text": "뫼르소는 죽음을 앞두고 자신이 살아온 삶을 받아들인다. 세상의 무관심 속에서 그는 비로소 자신이 어떤 사람인지, 무엇을 믿고 무엇을 믿지 않았는지 마주한다.",
       "character": null,
       "next": "node_end"
     },

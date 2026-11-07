@@ -1,92 +1,176 @@
 {
   "sceneId": "scene01",
   "title": "어머니의 장례식",
-  "synopsis": "알제에서 마렝고 양로원까지의 여정, 그리고 장례식에서의 담담한 태도",
-  "background": "/images/backgrounds/funeral.jpg",
+  "synopsis": "양로원의 전보, 마렝고로 향하는 길, 장례식 전날 밤과 다음 날의 장례 행렬",
+  "background": "/images/backgrounds/funeral.png",
   "bgm": null,
   "nodes": [
     {
       "id": "node_01",
       "type": "narration",
       "speaker": "",
-      "text": "오늘, 어머니가 돌아가셨다. 아니, 어쩌면 어제였는지도 모른다.",
+      "text": "어느 날, 뫼르소는 양로원으로부터 전보를 받는다. 어머니가 세상을 떠났다는 소식이었다. 어머니는 알제에서 떨어진 마렝고의 양로원에서 지내고 있었다. 뫼르소는 회사에 휴가를 요청하고 어머니의 장례식에 참석하기 위해 길을 떠난다.",
       "character": null,
       "next": "node_02"
     },
     {
       "id": "node_02",
-      "type": "narration",
-      "speaker": "",
-      "text": "양로원으로부터 전보를 받았다. '모친 사망. 내일 매장. 삼가 조의를 표함.' 그것만으로는 아무것도 알 수 없었다.",
-      "character": null,
+      "type": "dialogue",
+      "speaker": "뫼르소",
+      "text": "... 날씨가 덥네.",
+      "character": {
+        "id": "actor",
+        "image": "/images/characters/actor-meursault.png",
+        "position": "right"
+      },
       "next": "node_03"
     },
     {
       "id": "node_03",
-      "type": "dialogue",
-      "speaker": "양로원 원장",
-      "text": "어머님께서는 이곳 친구분들과 잘 지내셨습니다. 장례는 오후 두 시에 치러질 예정입니다.",
-      "character": {
-        "id": "director",
-        "image": "/images/characters/director-neutral.png",
-        "position": "left"
-      },
+      "type": "narration",
+      "speaker": "",
+      "text": "마렝고에 도착한 뫼르소는 양로원 원장을 만난다. 원장은 어머니가 이곳에서 지낸 시간과 마지막 순간에 대해 설명한다.",
+      "character": null,
       "next": "node_04"
     },
     {
       "id": "node_04",
       "type": "dialogue",
-      "speaker": "뫼르소",
-      "text": "밀크커피 한 잔 주시겠습니까? 담배도 한 대 피우고 싶군요.",
+      "speaker": "양로원 원장",
+      "text": "어머님께서는 이곳에서 다른 분들과 잘 지내셨습니다. 특히 토마 페레스 씨와 가까우셨지요. 두 분은 서로 의지하며 지내셨습니다.",
       "character": {
-        "id": "actor",
-        "image": "/images/characters/actor-neutral.png",
-        "position": "right"
+        "id": "director",
+        "image": "/images/characters/director.png",
+        "position": "left"
       },
       "next": "node_05"
     },
     {
       "id": "node_05",
-      "type": "choice",
-      "speaker": "관찰자 (학생)",
-      "text": "어머니의 관 옆에서 담배를 피우는 뫼르소를 보며...",
-      "choices": [
-        {
-          "text": "어머니의 얼굴을 마지막으로 확인하지 않는 뫼르소의 시선을 관찰한다.",
-          "nextNodeId": "node_06_a"
-        },
-        {
-          "text": "장례식장 안을 짓누르는 참을 수 없는 더위와 피로감에 집중한다.",
-          "nextNodeId": "node_06_b"
-        }
-      ]
+      "type": "dialogue",
+      "speaker": "뫼르소",
+      "text": "아... 네, 그렇군요.",
+      "character": {
+        "id": "actor",
+        "image": "/images/characters/actor-meursault.png",
+        "position": "right"
+      },
+      "next": "node_06"
     },
     {
-      "id": "node_06_a",
-      "type": "narration",
-      "speaker": "",
-      "text": "뫼르소는 관 덮개를 열어드릴까요라는 문지기의 질문에 '아니요'라고 담담히 답했다. 그는 슬픔을 억지로 꾸며내려 하지 않았다.",
-      "character": null,
-      "next": "node_07"
-    },
-    {
-      "id": "node_06_b",
-      "type": "narration",
-      "speaker": "",
-      "text": "눈부신 햇살과 찌는 듯한 열기만이 뫼르소의 온 감각을 짓누르고 있었다. 그에게는 슬픔보다 육체적 피로가 먼저였다.",
-      "character": null,
+      "id": "node_06",
+      "type": "dialogue",
+      "speaker": "양로원 원장",
+      "text": "음... 어머님을 뵙고 싶으실 것 같군요. 영안실로 안내하지요.",
+      "character": {
+        "id": "director",
+        "image": "/images/characters/director.png",
+        "position": "left"
+      },
       "next": "node_07"
     },
     {
       "id": "node_07",
+      "type": "narration",
+      "speaker": "",
+      "text": "장례식 전날 밤, 뫼르소는 어머니의 관이 놓인 방에서 밤을 보낸다. 양로원 직원들과 어머니의 친구들이 함께 자리를 지킨다.",
+      "character": null,
+      "next": "node_08"
+    },
+    {
+      "id": "node_08",
+      "type": "dialogue",
+      "speaker": "직원",
+      "text": "이미 입관은 했습니다만, 관을 열어드릴 수 있습니다. 어머니 얼굴을 보시겠습니까?",
+      "character": {
+        "id": "guard",
+        "image": "/images/characters/staff.png",
+        "position": "left"
+      },
+      "next": "node_09"
+    },
+    {
+      "id": "node_09",
       "type": "dialogue",
       "speaker": "뫼르소",
-      "text": "장례가 끝나면 알제로 돌아가 잠을 푹 잘 수 있겠지. 변한 것은 아무것도 없다.",
+      "text": "아니요. 괜찮습니다.",
       "character": {
         "id": "actor",
-        "image": "/images/characters/actor-neutral.png",
+        "image": "/images/characters/actor-meursault.png",
         "position": "right"
       },
+      "next": "node_10"
+    },
+    {
+      "id": "node_10",
+      "type": "dialogue",
+      "speaker": "직원",
+      "text": "안 보시려고요?",
+      "character": {
+        "id": "guard",
+        "image": "/images/characters/staff.png",
+        "position": "left"
+      },
+      "next": "node_11"
+    },
+    {
+      "id": "node_11",
+      "type": "dialogue",
+      "speaker": "뫼르소",
+      "text": "네.",
+      "character": {
+        "id": "actor",
+        "image": "/images/characters/actor-meursault.png",
+        "position": "right"
+      },
+      "next": "node_12"
+    },
+    {
+      "id": "node_12",
+      "type": "dialogue",
+      "speaker": "직원",
+      "text": "음... 커피나 한 잔 가져다 드릴까요?",
+      "character": {
+        "id": "guard",
+        "image": "/images/characters/staff.png",
+        "position": "left"
+      },
+      "next": "node_13"
+    },
+    {
+      "id": "node_13",
+      "type": "dialogue",
+      "speaker": "뫼르소",
+      "text": "네, 그렇게 해주세요.",
+      "character": {
+        "id": "actor",
+        "image": "/images/characters/actor-meursault.png",
+        "position": "right"
+      },
+      "next": "node_14"
+    },
+    {
+      "id": "node_14",
+      "type": "narration",
+      "speaker": "",
+      "text": "밤이 이어지는 동안 양로원 사람들은 조용히 자리를 지킨다. 뫼르소는 커피를 마시고 담배를 피운다. 어머니를 잃은 슬픔을 표현하거나 다른 사람들과 대화를 나누려 하지 않는다. 그는 그저 밤이 지나가기를 기다린다.",
+      "character": null,
+      "next": "node_15"
+    },
+    {
+      "id": "node_15",
+      "type": "narration",
+      "speaker": "",
+      "text": "다음 날 아침 장례 행렬이 시작된다. 뫼르소는 관을 따라 묘지까지 걸어간다. 햇볕은 강하고 날씨는 무덥다. 길을 걷는 동안 그는 슬픔보다는 햇빛과 더위, 몸의 피로를 강하게 느낀다.",
+      "character": null,
+      "next": "node_16"
+    },
+    {
+      "id": "node_16",
+      "type": "narration",
+      "speaker": "",
+      "text": "장례식이 끝난 뒤 뫼르소는 다시 알제로 돌아간다. 어머니의 장례식은 그렇게 마무리된다.",
+      "character": null,
       "next": "node_end"
     },
     {

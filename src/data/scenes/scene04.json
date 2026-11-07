@@ -1,87 +1,211 @@
 {
   "sceneId": "scene04",
   "title": "법정과 재판",
-  "synopsis": "살인 행위 자체보다 어머니의 장례식 태도를 심판하는 사회적 시선과 법정",
-  "background": "/images/backgrounds/courtroom.jpg",
+  "synopsis": "살인 사건보다 어머니의 장례식 태도를 심판하는 법정, 그리고 사형 선고",
+  "background": "/images/backgrounds/courtroom.png",
   "bgm": null,
   "nodes": [
     {
       "id": "node_01",
       "type": "narration",
       "speaker": "",
-      "text": "법정 안은 부채를 부치는 배심원들과 신문기자들로 가득 차 있었다. 사람들은 나를 흥미로운 구경거리처럼 쳐다보았다.",
+      "text": "해변에서 사람을 죽인 뒤 뫼르소는 체포된다. 그는 감옥에 수감되고, 재판이 열린다.",
       "character": null,
       "next": "node_02"
     },
     {
       "id": "node_02",
-      "type": "dialogue",
-      "speaker": "검사",
-      "text": "재판장님! 피고인은 어머니의 시신 앞에서 눈물 한 방울 흘리지 않았고, 밀크커피를 마시며 담배를 피웠습니다. 이 자는 이미 영혼이 없는 괴물입니다!",
-      "character": {
-        "id": "prosecutor",
-        "image": "/images/characters/prosecutor-angry.png",
-        "position": "left"
-      },
+      "type": "narration",
+      "speaker": "",
+      "text": "법정에는 사건을 알고 있는 여러 사람이 증인으로 나온다. 양로원 원장과 직원, 어머니의 장례식에 함께 있었던 사람들, 마리와 레몽 등이 차례로 증언한다.",
+      "character": null,
       "next": "node_03"
     },
     {
       "id": "node_03",
       "type": "dialogue",
-      "speaker": "변호인",
-      "text": "피고인을 기소한 죄목이 살인입니까, 아니면 어머니를 매장한 일입니까?",
+      "speaker": "판사",
+      "text": "네, 사건에 대해서는 대강 알겠습니다. 다음 증인 들어오세요.",
       "character": {
-        "id": "lawyer",
-        "image": "/images/characters/lawyer-neutral.png",
-        "position": "right"
+        "id": "judge",
+        "image": "/images/characters/judge.png",
+        "position": "center"
       },
       "next": "node_04"
     },
     {
       "id": "node_04",
-      "type": "choice",
-      "speaker": "관찰자 (학생)",
-      "text": "재판정 안에서 소외된 뫼르소의 모습을 바라보며...",
-      "choices": [
-        {
-          "text": "당사자인 뫼르소는 배제된 채 변호인과 검사만의 말싸움이 되어가는 상황에 주목한다.",
-          "nextNodeId": "node_05_a"
-        },
-        {
-          "text": "거짓 감정을 연기하지 않는다는 이유로 사회적 괴물로 몰아가는 시선에 주목한다.",
-          "nextNodeId": "node_05_b"
-        }
-      ]
-    },
-    {
-      "id": "node_05_a",
       "type": "dialogue",
-      "speaker": "뫼르소",
-      "text": "사람들은 내 이야기를 하면서도 정작 내 의견은 묻지 않았다. 마치 나라는 존재가 이 자리에 없는 것만 같았다.",
+      "speaker": "검사",
+      "text": "양로원 원장 맞으십니까? 그는 어머니의 장례식에서 눈물 한 방울 흘리지 않았다던데 맞습니까?",
       "character": {
-        "id": "actor",
-        "image": "/images/characters/actor-thinking.png",
-        "position": "right"
+        "id": "prosecutor",
+        "image": "/images/characters/prosecutor.png",
+        "position": "left"
       },
-      "next": "node_06"
+      "next": "node_05"
     },
     {
-      "id": "node_05_b",
+      "id": "node_05",
       "type": "dialogue",
-      "speaker": "뫼르소",
-      "text": "판사가 살해 동기를 물었을 때, 나는 태양 때문이었다고 말했다. 장내에서 웃음이 터져 나왔다. 나는 진실만을 말했을 뿐이다.",
+      "speaker": "원장",
+      "text": "네? 아... 맞습니다. 굉장히 침착하셨죠. 저도 놀랐습니다.",
       "character": {
-        "id": "actor",
-        "image": "/images/characters/actor-neutral.png",
-        "position": "right"
+        "id": "director",
+        "image": "/images/characters/director.png",
+        "position": "left"
       },
       "next": "node_06"
     },
     {
       "id": "node_06",
+      "type": "dialogue",
+      "speaker": "변호인",
+      "text": "이의 있습니다! 그는 살인에 대해서 기소된 것이지, 어머니의 장례는 관계없습니다!",
+      "character": {
+        "id": "lawyer",
+        "image": "/images/characters/lawyer.png",
+        "position": "right"
+      },
+      "next": "node_07"
+    },
+    {
+      "id": "node_07",
       "type": "narration",
       "speaker": "",
-      "text": "모든 변론이 끝나고 판결을 앞둔 순간, 사람들의 눈빛은 나를 인간 사회 밖으로 추방하겠다는 확신으로 가득 차 있었다.",
+      "text": "그러나 여전히 심문은 사건의 경위만을 향하지 않는다. 어머니의 장례식에서 뫼르소가 어떤 행동을 했는지, 관을 확인하지 않았는지, 커피를 마시고 담배를 피웠는지, 장례식 다음 날 마리와 수영하고 영화를 보았는지도 법정에서 언급된다.",
+      "character": null,
+      "next": "node_08"
+    },
+    {
+      "id": "node_08",
+      "type": "narration",
+      "speaker": "",
+      "text": "검사는 이러한 사실을 하나씩 연결한다. 뫼르소가 어머니의 죽음에도 슬퍼하지 않았고, 다른 사람의 죽음에도 죄책감을 느끼지 않는 사람인 것처럼 설명한다. 장례식에서 보인 태도는 살인 사건을 판단하는 데 중요한 근거처럼 다뤄진다.",
+      "character": null,
+      "next": "node_09"
+    },
+    {
+      "id": "node_09",
+      "type": "dialogue",
+      "speaker": "검사",
+      "text": "피고인은 어머니의 죽음에도 슬퍼하는 모습을 보이지 않았습니다. 장례식 다음 날에는 즐거운 시간을 보냈고, 얼마 지나지 않아 사람을 죽였습니다. 이러한 행동을 어떻게 이해해야 하겠습니까?",
+      "character": {
+        "id": "prosecutor",
+        "image": "/images/characters/prosecutor.png",
+        "position": "left"
+      },
+      "next": "node_10"
+    },
+    {
+      "id": "node_10",
+      "type": "dialogue",
+      "speaker": "검사",
+      "text": "존경하는 배심원 여러분! 그의 영혼은 텅 비어있습니다. 지금까지 감정적 동요나 후회는 한 조각도 발견할 수 없었죠. 이 잔혹도에게는 가장 무거운 처벌이 내려져야 할 것입니다.",
+      "character": {
+        "id": "prosecutor",
+        "image": "/images/characters/prosecutor.png",
+        "position": "left"
+      },
+      "next": "node_11"
+    },
+    {
+      "id": "node_11",
+      "type": "narration",
+      "speaker": "",
+      "text": "이어지는 변론에서 변호인은 뫼르소가 저지른 범죄에 대해 다루어야 한다고 주장하며 그의 태도가 살인 사건의 판단을 대신해서는 안 된다고 말하지만, 별로 효과적인 것 같지 않다.",
+      "character": null,
+      "next": "node_12"
+    },
+    {
+      "id": "node_12",
+      "type": "narration",
+      "speaker": "",
+      "text": "뫼르소는 법정에 앉아 판결을 기다린다. 검사와 변호인이 오가는 동안 그는 자신의 이야기가 다른 사람들의 입을 통해 설명되는 모습을 지켜보았다. 정작 자신이 느끼고 생각했던 것들은 충분히 전달되지 않은 듯하다.",
+      "character": null,
+      "next": "node_13"
+    },
+    {
+      "id": "node_13",
+      "type": "dialogue",
+      "speaker": "판사",
+      "text": "피고인, 더 하고 싶은 말이 있습니까?",
+      "character": {
+        "id": "judge",
+        "image": "/images/characters/judge.png",
+        "position": "center"
+      },
+      "next": "node_14"
+    },
+    {
+      "id": "node_14",
+      "type": "dialogue",
+      "speaker": "뫼르소",
+      "text": "네...! 그게... 저는 결코 아랍인을 죽일 의도는 없었습니다!",
+      "character": {
+        "id": "actor",
+        "image": "/images/characters/actor-meursault.png",
+        "position": "right"
+      },
+      "next": "node_15"
+    },
+    {
+      "id": "node_15",
+      "type": "dialogue",
+      "speaker": "판사",
+      "text": "그건 단순한 의사표명입니다. 그보단 행동의 동기를 말씀해주심이 어떻습니까?",
+      "character": {
+        "id": "judge",
+        "image": "/images/characters/judge.png",
+        "position": "center"
+      },
+      "next": "node_16"
+    },
+    {
+      "id": "node_16",
+      "type": "dialogue",
+      "speaker": "뫼르소",
+      "text": "그러니까 그건... 태양 때문이었습니다.",
+      "character": {
+        "id": "actor",
+        "image": "/images/characters/actor-meursault.png",
+        "position": "right"
+      },
+      "next": "node_17"
+    },
+    {
+      "id": "node_17",
+      "type": "narration",
+      "speaker": "",
+      "text": "장내에 웃음이 터진다.",
+      "character": null,
+      "next": "node_18"
+    },
+    {
+      "id": "node_18",
+      "type": "narration",
+      "speaker": "",
+      "text": "잠시 후 재판부가 판결을 내리기 위해 자리를 정돈한다. 법정 안의 사람들은 조용해지고, 모든 시선이 판사에게 집중된다.",
+      "character": null,
+      "next": "node_19"
+    },
+    {
+      "id": "node_19",
+      "type": "dialogue",
+      "speaker": "판사",
+      "text": "피고인 뫼르소에게 사형을 선고합니다.",
+      "character": {
+        "id": "judge",
+        "image": "/images/characters/judge.png",
+        "position": "center"
+      },
+      "next": "node_20"
+    },
+    {
+      "id": "node_20",
+      "type": "narration",
+      "speaker": "",
+      "text": "뫼르소는 프랑스 국민의 이름으로 광장에서 참수형을 당할 것이다.",
       "character": null,
       "next": "node_end"
     },

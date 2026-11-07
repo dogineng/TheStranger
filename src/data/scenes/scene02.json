@@ -1,90 +1,70 @@
 {
   "sceneId": "scene02",
-  "title": "마리와의 관계",
-  "synopsis": "장례식 다음 날 수영장에서 만난 마리와의 재회, 그리고 사랑에 대한 뫼르소의 생각",
-  "background": "/images/backgrounds/beach.jpg",
+  "title": "마리와의 만남",
+  "synopsis": "장례식 다음 날 바다에서 만난 마리, 영화와 하룻밤, 그리고 혼자 남은 일요일",
+  "background": "/images/backgrounds/marie-road.png",
   "bgm": null,
   "nodes": [
     {
       "id": "node_01",
       "type": "narration",
       "speaker": "",
-      "text": "장례식을 치른 다음 날 토요일, 나는 항구의 수영장으로 갔다. 그곳에서 회사 전 동료였던 마리 카르도나를 만났다.",
+      "text": "어머니의 장례식이 끝난 다음 날은 토요일이었다. 뫼르소는 평소처럼 바다에 수영하러 간다. 그곳에서 예전에 함께 일했던 마리 카르도나를 우연히 만난다. 두 사람은 반갑게 인사를 나누고 함께 바다에 들어간다.",
       "character": null,
       "next": "node_02"
     },
     {
       "id": "node_02",
-      "type": "dialogue",
-      "speaker": "마리",
-      "text": "뫼르소 씨! 왜 검은 넥타이를 매고 계세요?",
-      "character": {
-        "id": "marie",
-        "image": "/images/characters/marie-curious.png",
-        "position": "left"
-      },
+      "type": "narration",
+      "speaker": "",
+      "text": "마리와 뫼르소는 수영을 하며 장난을 치고 이야기를 나눈다. 두 사람은 오랜만에 만났지만 자연스럽게 시간을 보낸다. 마리는 뫼르소가 검은 넥타이를 하고 있는 것을 보고 무슨 일이 있었는지 묻는다.",
+      "character": null,
       "next": "node_03"
     },
     {
       "id": "node_03",
       "type": "dialogue",
-      "speaker": "뫼르소",
-      "text": "어머니가 돌아가셨거든. 어쩌면 그저께였는지도 모르지만. 내 잘못은 아니야.",
+      "speaker": "마리",
+      "text": "오늘 검은 넥타이를 하고 있네. 무슨 일이 있었어?",
       "character": {
-        "id": "actor",
-        "image": "/images/characters/actor-neutral.png",
-        "position": "right"
+        "id": "marie",
+        "image": "/images/characters/marie.png",
+        "position": "left"
       },
       "next": "node_04"
     },
     {
       "id": "node_04",
       "type": "dialogue",
-      "speaker": "마리",
-      "text": "뫼르소, 당신은 날 사랑하나요? 우리 결혼할 수 있을까요?",
+      "speaker": "뫼르소",
+      "text": "어머니가 돌아가셨어. 어제 장례식을 치렀어.",
       "character": {
-        "id": "marie",
-        "image": "/images/characters/marie-curious.png",
-        "position": "left"
+        "id": "actor",
+        "image": "/images/characters/actor-meursault.png",
+        "position": "right"
       },
       "next": "node_05"
     },
     {
       "id": "node_05",
-      "type": "choice",
-      "speaker": "관찰자 (학생)",
-      "text": "마리의 질문을 마주한 뫼르소의 대답을 보며...",
-      "choices": [
-        {
-          "text": "사랑이라는 감정에 거짓으로 꾸며대지 않는 솔직함에 주목한다.",
-          "nextNodeId": "node_06_a"
-        },
-        {
-          "text": "결혼은 원한다면 해도 상관없다는 무심한 태도에 주목한다.",
-          "nextNodeId": "node_06_b"
-        }
-      ]
-    },
-    {
-      "id": "node_06_a",
       "type": "dialogue",
-      "speaker": "뫼르소",
-      "text": "그런 건 아무런 의미도 없지만, 사랑하는 것 같지는 않다고 말했소. 하지만 당신이 원한다면 결혼해도 좋소.",
+      "speaker": "마리",
+      "text": "아… 몰랐어. 미안해.",
       "character": {
-        "id": "actor",
-        "image": "/images/characters/actor-thinking.png",
-        "position": "right"
+        "id": "marie",
+        "image": "/images/characters/marie.png",
+        "position": "left"
       },
-      "next": "node_07"
+      "next": "node_06"
     },
     {
-      "id": "node_06_b",
+      "id": "node_06",
       "type": "dialogue",
       "speaker": "뫼르소",
-      "text": "마리는 나를 괴짜라고 생각하는 눈치였다. 하지만 나는 느끼지 않는 말을 꾸며낼 줄을 몰랐다.",
+      "text": "아니야, 괜찮아.",
       "character": {
         "id": "actor",
-        "image": "/images/characters/actor-neutral.png",
+        "image": "/images/characters/actor-meursault.png",
         "position": "right"
       },
       "next": "node_07"
@@ -93,7 +73,107 @@
       "id": "node_07",
       "type": "narration",
       "speaker": "",
-      "text": "저녁 바람이 시원해졌을 때, 마리는 떠나며 웃었다. 일요일의 하루는 또 그렇게 무의미하게 흘러갔다.",
+      "text": "마리는 잠시 말을 잇지 못한다. 하지만 두 사람은 곧 다른 이야기를 나누고 함께 시간을 보낸다. 뫼르소는 마리와 코미디 영화를 보러 가기로 한다.",
+      "character": null,
+      "next": "node_08"
+    },
+    {
+      "id": "node_08",
+      "type": "choice",
+      "speaker": "관찰자 (학생)",
+      "text": "마리가 뫼르소의 어머니 소식에 놀라는 순간을 보며...",
+      "choices": [
+        {
+          "text": "잠시 말을 잇지 못하는 마리의 반응에 주목한다.",
+          "nextNodeId": "node_09_a"
+        },
+        {
+          "text": "곧바로 다른 이야기로 넘어가는 두 사람의 태도에 주목한다.",
+          "nextNodeId": "node_09_b"
+        }
+      ]
+    },
+    {
+      "id": "node_09_a",
+      "type": "narration",
+      "speaker": "",
+      "text": "마리의 눈빛에 잠깐 당혹감이 스쳤지만, 그녀는 곧 고개를 돌려 다시 웃었다. 뫼르소에게 그 침묵은 특별한 의미를 갖지 않았다.",
+      "character": null,
+      "next": "node_10"
+    },
+    {
+      "id": "node_09_b",
+      "type": "narration",
+      "speaker": "",
+      "text": "두 사람은 장례식 이야기를 더 이어가지 않았다. 뫼르소에게는 슬픔을 보여 주는 일보다 지금 이 순간을 함께하는 일이 더 자연스러웠다.",
+      "character": null,
+      "next": "node_10"
+    },
+    {
+      "id": "node_10",
+      "type": "narration",
+      "speaker": "",
+      "text": "영화관에서 두 사람은 함께 웃고 영화를 본다. 영화가 끝난 뒤에도 함께 시간을 보내고, 마리는 뫼르소의 집에서 밤을 보낸다.",
+      "character": null,
+      "next": "node_11"
+    },
+    {
+      "id": "node_11",
+      "type": "dialogue",
+      "speaker": "마리",
+      "text": "뫼르소, 너 나 사랑해? 우리 결혼할 수 있을까?",
+      "character": {
+        "id": "marie",
+        "image": "/images/characters/marie.png",
+        "position": "left"
+      },
+      "next": "node_12"
+    },
+    {
+      "id": "node_12",
+      "type": "choice",
+      "speaker": "관찰자 (학생)",
+      "text": "마리의 질문을 마주한 뫼르소의 대답을 보며...",
+      "choices": [
+        {
+          "text": "사랑이라는 감정에 거짓으로 꾸며대지 않는 솔직함에 주목한다.",
+          "nextNodeId": "node_13_a"
+        },
+        {
+          "text": "결혼은 원한다면 해도 상관없다는 무심한 태도에 주목한다.",
+          "nextNodeId": "node_13_b"
+        }
+      ]
+    },
+    {
+      "id": "node_13_a",
+      "type": "dialogue",
+      "speaker": "뫼르소",
+      "text": "그런 건 아무 의미도 없지만, 사랑하는 것 같지는 않다고 말했어. 하지만 네가 원한다면 결혼해도 좋아.",
+      "character": {
+        "id": "actor",
+        "image": "/images/characters/actor-meursault.png",
+        "position": "right"
+      },
+      "next": "node_14"
+    },
+    {
+      "id": "node_13_b",
+      "type": "dialogue",
+      "speaker": "뫼르소",
+      "text": "마리는 나를 괴짜라고 생각하는 눈치였어. 하지만 난 느끼지 않는 말을 꾸며낼 줄 몰라.",
+      "character": {
+        "id": "actor",
+        "image": "/images/characters/actor-meursault.png",
+        "position": "right"
+      },
+      "next": "node_14"
+    },
+    {
+      "id": "node_14",
+      "type": "narration",
+      "speaker": "",
+      "text": "다음 날 아침 마리는 먼저 집을 떠난다. 뫼르소는 혼자 남아 일요일을 집에서 보내며 창밖의 거리와 사람들을 바라본다. 전날의 만남도, 어머니의 장례식도 지나간 일처럼 느껴진다. 그의 일상은 다시 평소의 모습으로 돌아가는 듯하다.",
       "character": null,
       "next": "node_end"
     },

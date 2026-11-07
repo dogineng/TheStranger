@@ -1,51 +1,111 @@
 {
   "sceneId": "scene03",
   "title": "해변의 사건",
-  "synopsis": "눈부신 알제의 모래사장, 타는 듯한 태양 아래에서 일어난 운명적 조우",
-  "background": "/images/backgrounds/beach.jpg",
+  "synopsis": "마송의 별장이 있는 해변, 아랍인과의 대치, 그리고 돌이킬 수 없는 총성",
+  "background": "/images/backgrounds/beach.png",
   "bgm": null,
   "nodes": [
     {
       "id": "node_01",
       "type": "narration",
       "speaker": "",
-      "text": "태양은 어머니를 장례 지내던 날과 같았고, 뜨거운 열기는 해변의 모래사장 위에서 이글거리고 있었다.",
+      "text": "뫼르소는 다시 평범한 일상으로 돌아간다. 같은 건물에 사는 이웃 레몽은 다소 거칠고 주변 사람들과 자주 다투는 인물이다. 어느 주말 레몽은 친구 마송의 별장에 함께 가자고 뫼르소에게 제안한다. 뫼르소는 마리와 함께 초대를 받아들이고 해변으로 향한다.",
       "character": null,
       "next": "node_02"
     },
     {
       "id": "node_02",
-      "type": "dialogue",
-      "speaker": "뫼르소",
-      "text": "머리가 깨질 것처럼 뜨겁다. 바위 뒤편 그늘 샘가로 가면 조금 쉴 수 있겠지.",
-      "character": {
-        "id": "actor",
-        "image": "/images/characters/actor-troubled.png",
-        "position": "right"
-      },
+      "type": "narration",
+      "speaker": "",
+      "text": "별장에 도착한 일행은 함께 수영하고 식사를 하며 시간을 보낸다. 바다는 맑고 햇빛은 강하다. 한동안 평화로운 주말이 이어지는 듯하다.",
+      "character": null,
       "next": "node_03"
     },
     {
       "id": "node_03",
       "type": "narration",
       "speaker": "",
-      "text": "샘물 근처 그늘 바위 뒤편에 아랍인 한 명이 누워 있었다. 그의 손에 쥔 칼날이 작열하는 햇빛을 반사하며 눈을 찔렀다.",
+      "text": "그러던 중 해변에서 레몽과 관련된 아랍인 두 명을 마주친다. 그중 한 명은 과거 레몽과 관계가 있었던 여성의 오빠다. 두 사람 사이에는 이전부터 갈등이 있었고, 서로를 경계하는 분위기가 이어진다.",
       "character": null,
-      "next": "node_04_action"
+      "next": "node_04"
     },
     {
-      "id": "node_04_action",
+      "id": "node_04",
       "type": "narration",
       "speaker": "",
-      "text": "타는 듯한 뺨의 고통을 더 이상 견딜 수 없었다. 이마에 맺힌 땀이 눈썹을 적셨고, 붉은빛이 번쩍이는 순간 방아쇠가 당겨졌다.",
+      "text": "긴장이 높아지는 가운데 레몽은 권총을 꺼내려 한다. 뫼르소는 상황이 더 나빠지는 것을 막으려는 듯 레몽에게 총을 자신에게 맡기라고 말한다. 레몽은 권총을 뫼르소에게 건넨다.",
       "character": null,
-      "next": "node_05_shots"
+      "next": "node_05"
     },
     {
-      "id": "node_05_shots",
+      "id": "node_05",
       "type": "narration",
       "speaker": "",
-      "text": "모래 위에서 굳어진 몸에 나는 다시 네 번 총을 쏘았다. 그것은 불행의 문을 두드리는 네 번의 짧은 노크 소리와도 같았다.",
+      "text": "잠시 뒤 몸싸움이 벌어진다. 레몽은 아랍인이 휘두른 칼에 베이고, 뫼르소와 마송은 그를 별장으로 데려간다. 레몽과 뫼르소는 별장 쪽으로 돌아온다.",
+      "character": null,
+      "next": "node_06"
+    },
+    {
+      "id": "node_06",
+      "type": "dialogue",
+      "speaker": "뫼르소",
+      "text": "피곤하다... 혼자서 해변 산책이나 갈까.",
+      "character": {
+        "id": "actor",
+        "image": "/images/characters/actor-meursault.png",
+        "position": "right"
+      },
+      "next": "node_06_arab"
+    },
+    {
+      "id": "node_06_arab",
+      "type": "narration",
+      "speaker": "",
+      "text": "샘가 바위 그늘 아래, 조금 전 마주쳤던 아랍인 한 명이 보인다.",
+      "character": {
+        "id": "arab",
+        "image": "/images/characters/arab-man.png",
+        "position": "left"
+      },
+      "next": "node_07"
+    },
+    {
+      "id": "node_07",
+      "type": "narration",
+      "speaker": "",
+      "text": "햇볕은 점점 더 강하게 느껴진다. 뫼르소는 바위와 샘이 있는 곳으로 걸어간다. 그곳에서 조금 전 마주쳤던 아랍인 중 한 명을 다시 발견한다. 두 사람은 서로를 바라본다. 뫼르소의 주머니에는 여전히 권총이 있다.",
+      "character": {
+        "id": "arab",
+        "image": "/images/characters/arab-man.png",
+        "position": "left"
+      },
+      "next": "node_08"
+    },
+    {
+      "id": "node_08",
+      "type": "narration",
+      "speaker": "",
+      "text": "아랍인이 칼을 뽑는다. 햇빛이 칼날에 반사되어 뫼르소의 눈을 강하게 찌른다. 눈앞이 순간적으로 번쩍이고, 더위와 빛이 온몸을 압박하는 듯하다. 뫼르소는 손에 든 권총을 쥔 채 움직이지 못한다.",
+      "character": {
+        "id": "arab",
+        "image": "/images/characters/arab-man.png",
+        "position": "left"
+      },
+      "next": "node_09"
+    },
+    {
+      "id": "node_09",
+      "type": "narration",
+      "speaker": "",
+      "text": "잠시 뒤 총성이 울린다. 뫼르소가 방아쇠를 당긴 것이다. 아랍인은 쓰러진다. 뫼르소는 그 앞에 서 있다. 하지만 그는 거기서 멈추지 않는다. 잠시 시간이 흐른 뒤, 뫼르소는 쓰러진 사람을 향해 네 발을 더 발사한다.",
+      "character": null,
+      "next": "node_10"
+    },
+    {
+      "id": "node_10",
+      "type": "narration",
+      "speaker": "",
+      "text": "다시 침묵이 찾아온다. 바다와 햇빛은 그대로지만, 조금 전까지 이어지던 평범한 주말은 돌이킬 수 없는 사건으로 바뀌었다. 뫼르소는 손에 든 권총을 바라본다. 그의 앞에는 한 사람이 쓰러져 있다.",
       "character": null,
       "next": "node_end"
     },
