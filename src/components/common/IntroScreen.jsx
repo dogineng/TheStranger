@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clapperboard, MessageSquare, ShieldAlert, BookOpen, ArrowRight, ArrowLeft, Eye, Award } from 'lucide-react';
+import { Clapperboard, MessageSquare, BookOpen, ArrowRight, ArrowLeft, Eye, Award } from 'lucide-react';
 
 export default function IntroScreen({ onStartFirstScene, onBack }) {
   return (
@@ -54,19 +54,6 @@ export default function IntroScreen({ onStartFirstScene, onBack }) {
             <div className="font-serif font-bold text-sm text-slate-100">독서 감상 기록</div>
             <p className="text-xs text-slate-400 leading-relaxed font-sans text-balance-ko flex-1">
               선택형 성찰 질문이나 자유 메모로 나의 관점을 정리하고, 텍스트나 이미지 카드로 내보낼 수 있습니다.
-            </p>
-          </div>
-        </div>
-
-        {/* 스포일러 안심 수칙 안내 박스 */}
-        <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3">
-          <ShieldAlert className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-          <div className="space-y-1 text-xs">
-            <div className="font-bold text-amber-300 font-sans">
-              원작 미열람 독자를 위한 스포일러 안심 장치
-            </div>
-            <p className="text-slate-300 leading-relaxed text-balance-ko">
-              해변에서의 우발적 살인 사건 직전(Scene 3)과 법정에서의 사형 선고 직전(Scene 5)에 <strong>진행 중단 선택지</strong>가 주어집니다. 중단을 선택하면 사건 및 결말 암시가 완전히 배제된 중간 독서 기록으로 즉시 이동하여 안전하게 학습을 마무리할 수 있습니다.
             </p>
           </div>
         </div>

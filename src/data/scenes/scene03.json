@@ -31,17 +31,7 @@
       "speaker": "",
       "text": "샘물 근처 그늘 바위 뒤편에 아랍인 한 명이 누워 있었다. 그의 손에 쥔 칼날이 작열하는 햇빛을 반사하며 눈을 찔렀다.",
       "character": null,
-      "next": "node_spoiler_gate"
-    },
-    {
-      "id": "node_spoiler_gate",
-      "type": "spoiler_gate",
-      "warningTitle": "스포일러 주의 (사건 발생 안내)",
-      "warningMessage": "소설 『이방인』의 핵심 전환점이 되는 중대한 사건이 곧 발생합니다. 원작을 아직 읽지 않았거나 사건 결과를 사전에 알고 싶지 않다면, 여기서 멈추고 지금까지의 감상만을 기록할 수 있습니다.",
-      "continueButtonText": "사건 진행 계속 지켜보기",
-      "exitButtonText": "여기서 멈추고 지금까지의 감상 기록하기",
-      "continueNext": "node_04_action",
-      "earlyExitCheckpoint": "after_scene03_early"
+      "next": "node_04_action"
     },
     {
       "id": "node_04_action",

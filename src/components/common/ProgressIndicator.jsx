@@ -1,12 +1,12 @@
 import React from 'react';
-import { Check, ShieldAlert, Film } from 'lucide-react';
+import { Check } from 'lucide-react';
 
 const SCENES_META = [
-  { id: 'scene01', num: '01', name: '장례식', spoiler: false },
-  { id: 'scene02', num: '02', name: '마리', spoiler: false },
-  { id: 'scene03', num: '03', name: '해변', spoiler: true },
-  { id: 'scene04', num: '04', name: '법정', spoiler: false },
-  { id: 'scene05', num: '05', name: '마지막 선택', spoiler: true },
+  { id: 'scene01', num: '01', name: '장례식' },
+  { id: 'scene02', num: '02', name: '마리' },
+  { id: 'scene03', num: '03', name: '해변' },
+  { id: 'scene04', num: '04', name: '법정' },
+  { id: 'scene05', num: '05', name: '마지막 선택' },
 ];
 
 export default function ProgressIndicator({ currentSceneId, completedSceneIds = [] }) {
@@ -49,15 +49,6 @@ export default function ProgressIndicator({ currentSceneId, completedSceneIds = 
                   {scene.name}
                 </span>
 
-                {/* 스포일러 주의 아이콘 */}
-                {scene.spoiler && (
-                  <span
-                    title="스포일러 방지 선택지가 포함된 장면입니다"
-                    className="ml-auto text-amber-500 shrink-0"
-                  >
-                    <ShieldAlert className="w-3 h-3" />
-                  </span>
-                )}
               </div>
 
               {/* 장면 간 연결선 */}

@@ -29,7 +29,6 @@ export default function App() {
   const [currentSceneId, setCurrentSceneId] = useState('scene01');
   const [completedSceneIds, setCompletedSceneIds] = useState([]);
   const [soundEnabled, setSoundEnabled] = useState(false);
-  const [earlyExitCheckpoint, setEarlyExitCheckpoint] = useState(null);
   const [previousSummaries, setPreviousSummaries] = useState([]);
 
   // 현재 활성화된 장면 데이터
@@ -59,14 +58,7 @@ export default function App() {
     setCurrentStage('ACTOR_CHAT');
   };
 
-  // 5. 스포일러 게이트에서 "여기서 멈추기" 조기 종료 선택 시
-  const handleEarlyExit = (checkpointKey) => {
-    console.log(`[Early Exit Triggered] 스포일러 방지 조기 종료 활성화: ${checkpointKey}`);
-    setEarlyExitCheckpoint(checkpointKey);
-    setCurrentStage('RECORDING');
-  };
-
-  // 6. AI 배우 대화 마무리 후 다음 장면 또는 최종 독서 기록으로 이동
+  // 5. AI 배우 대화 마무리 후 다음 장면 또는 최종 독서 기록으로 이동
   const handleFinishChat = (summaryLine) => {
     if (summaryLine) {
       setPreviousSummaries(prev => [...prev, summaryLine]);
@@ -79,7 +71,6 @@ export default function App() {
       setCurrentStage('VN_PLAY');
     } else {
       // 모든 5개 장면 완주 시 최종 독서 기록
-      setEarlyExitCheckpoint('final_complete');
       setCurrentStage('RECORDING');
     }
   };
@@ -90,7 +81,6 @@ export default function App() {
       setCurrentStage('TITLE');
       setCurrentSceneId('scene01');
       setCompletedSceneIds([]);
-      setEarlyExitCheckpoint(null);
       setPreviousSummaries([]);
     }
   };
@@ -126,7 +116,6 @@ export default function App() {
         <SceneViewer
           sceneData={activeSceneData}
           onSceneEnd={handleSceneEnd}
-          onEarlyExit={handleEarlyExit}
         />
       )}
 
@@ -140,10 +129,10 @@ export default function App() {
         />
       )}
 
-      {/* 5. 독서 기록 화면 (스포일러 조기 종료 또는 최종 완주) */}
+      {/* 5. 최종 독서 기록 화면 */}
       {currentStage === 'RECORDING' && (
         <ReadingRecordView
-          checkpointKey={earlyExitCheckpoint || 'final_complete'}
+          checkpointKey="final_complete"
           previousSummaries={previousSummaries}
           onReset={handleResetToTitle}
         />

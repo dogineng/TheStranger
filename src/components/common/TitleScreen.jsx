@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Clapperboard, BookOpen, Film, ArrowRight, Sparkles, HelpCircle, X } from 'lucide-react';
+import { Clapperboard, Film, ArrowRight, Sparkles, HelpCircle, X } from 'lucide-react';
 
 export default function TitleScreen({ onStart, onOpenInfo }) {
   const [showModal, setShowModal] = useState(false);
@@ -45,10 +45,6 @@ export default function TitleScreen({ onStart, onOpenInfo }) {
           <span className="px-3 py-1.5 rounded-lg bg-cinema-900 border border-cinema-800 flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
             <span>AI 배우와의 1:1 대화</span>
-          </span>
-          <span className="px-3 py-1.5 rounded-lg bg-cinema-900 border border-cinema-800 flex items-center gap-1.5">
-            <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
-            <span>스포일러 안심 선택</span>
           </span>
         </div>
 
@@ -108,9 +104,6 @@ export default function TitleScreen({ onStart, onOpenInfo }) {
                   소설 속 인물을 직접 조종하는 대신, 영화 제작에 참여한 관찰자가 되어 뫼르소의 행동을 기록하고 질문을 던집니다.
                 </p>
               </div>
-              <p className="text-slate-400 text-xs">
-                ※ 원작을 읽지 않은 학생도 안심하고 참여할 수 있도록 중대한 사건(해변) 및 사형 선고 직전에 스포일러 방지 선택지를 제공합니다.
-              </p>
             </div>
 
             <div className="mt-6 flex justify-end">

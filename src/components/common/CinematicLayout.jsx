@@ -11,7 +11,7 @@ export default function CinematicLayout({
   soundEnabled,
   onToggleSound
 }) {
-  const showProgress = ['VN_PLAY', 'CUT_SCENE', 'ACTOR_CHAT', 'SPOILER_CHECK'].includes(currentStage);
+  const showProgress = ['VN_PLAY', 'CUT_SCENE', 'ACTOR_CHAT'].includes(currentStage);
 
   return (
     <div className="relative w-full min-h-screen bg-cinema-950 text-slate-100 flex flex-col overflow-x-hidden film-grain">

@@ -49,9 +49,3 @@ export function isSceneEndNode(node) {
   return node && node.type === 'scene_end';
 }
 
-/**
- * 현재 노드가 스포일러 게이트 노드인지 확인합니다.
- */
-export function isSpoilerGateNode(node) {
-  return node && node.type === 'spoiler_gate';
-}

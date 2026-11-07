@@ -19,9 +19,6 @@ const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const READING_QUESTIONS_PATH = path.join(DATA_DIR, 'readingQuestions.json');
 const ACTOR_PROMPT_PATH = path.join(DATA_DIR, 'actorPrompt.json');
 
-// 금지 키워드 (사형 선고 직전 조기 종료 체크포인트에 결말 암시 방지)
-const FORBIDDEN_EARLY_EXIT_KEYWORDS = ['사형', '단두대', '처형', '사제', '죽음', '목을 베'];
-
 let errors = [];
 let warnings = [];
 let stats = {
@@ -84,7 +81,7 @@ function validateReadingQuestions(readingQuestions) {
     return;
   }
 
-  const requiredCheckpoints = ['after_scene03_early', 'after_scene05_early', 'final_complete'];
+  const requiredCheckpoints = ['final_complete'];
   for (const cpKey of requiredCheckpoints) {
     if (!readingQuestions.checkpoints[cpKey]) {
       logError(fileName, `필수 체크포인트 키 누락: '${cpKey}'`);
@@ -111,15 +108,6 @@ function validateReadingQuestions(readingQuestions) {
       if (!q.id || !q.text) {
         logError(fileName, `체크포인트 '${cpKey}' 질문 #${i + 1}: id 또는 text 필드 누락.`);
       }
-
-      // after_scene05_early에 사형 선고/결말 암시 금지 키워드 검사
-      if (cpKey === 'after_scene05_early' && q.text) {
-        for (const kw of FORBIDDEN_EARLY_EXIT_KEYWORDS) {
-          if (q.text.includes(kw)) {
-            logError(fileName, `스포일러 방지 규칙 위반: 'after_scene05_early' 질문에 금지어 '${kw}' 포함됨.`);
-          }
-        }
-      }
     }
   }
 }
@@ -145,7 +133,7 @@ function validateActorPrompt(actorPrompt) {
   }
 }
 
-function validateScene(sceneData, filePath, validCheckpointKeys) {
+function validateScene(sceneData, filePath) {
   const fileName = path.relative(ROOT_DIR, filePath);
   stats.scenesChecked++;
 
@@ -217,15 +205,6 @@ function validateScene(sceneData, filePath, validCheckpointKeys) {
         }
         break;
 
-      case 'spoiler_gate':
-        if (!node.warningTitle || !node.warningMessage || !node.continueNext || !node.earlyExitCheckpoint) {
-          logError(fileName, `[Node: ${node.id}] spoiler_gate 필수 속성(warningTitle, warningMessage, continueNext, earlyExitCheckpoint) 누락`);
-        }
-        if (node.earlyExitCheckpoint && !validCheckpointKeys.includes(node.earlyExitCheckpoint)) {
-          logError(fileName, `[Node: ${node.id}] earlyExitCheckpoint '${node.earlyExitCheckpoint}'는 readingQuestions.json에 정의되지 않았습니다.`);
-        }
-        break;
-
       case 'scene_end':
         if (!['ai_chat', 'next_scene', 'finish'].includes(node.nextStep)) {
           logError(fileName, `[Node: ${node.id}] scene_end nextStep은 'ai_chat' | 'next_scene' | 'finish' 중 하나여야 합니다.`);
@@ -249,40 +228,14 @@ function validateScene(sceneData, filePath, validCheckpointKeys) {
         }
       });
     }
-    if (node.type === 'spoiler_gate' && node.continueNext && !nodeIds.has(node.continueNext)) {
-      logError(fileName, `[Node: ${node.id}] spoiler_gate continueNext '${node.continueNext}' 노드가 존재하지 않습니다.`);
-    }
   });
-
-  // 3차: Scene 03 & Scene 05 스포일러 게이트 위치 물리적 검증
-  if (sceneData.sceneId === 'scene03') {
-    const gateIndex = sceneData.nodes.findIndex(n => n.type === 'spoiler_gate');
-    if (gateIndex === -1) {
-      logError(fileName, "scene03에 필수 노드 'spoiler_gate'가 없습니다.");
-    }
-  }
-
-  if (sceneData.sceneId === 'scene05') {
-    const gateIndex = sceneData.nodes.findIndex(n => n.type === 'spoiler_gate');
-    if (gateIndex === -1) {
-      logError(fileName, "scene05에 필수 노드 'spoiler_gate'가 없습니다.");
-    } else {
-      // 사형 선고 노드 인덱스 검사 (gate 이후에 사형 선고가 와야 함)
-      const sentenceIndex = sceneData.nodes.findIndex(n => n.text && n.text.includes('선고한다'));
-      if (sentenceIndex !== -1 && gateIndex >= sentenceIndex) {
-        logError(fileName, "scene05 스포일러 규칙 위반: 'spoiler_gate' 노드는 사형 선고 노드보다 반드시 앞서야 합니다.");
-      }
-    }
-  }
 }
 
 function runValidation() {
   console.log('\n🎬 [THE STRANGER: SCENE 1] 콘텐츠 무결성 CLI 검증 시작...');
 
   const readingQuestions = readJsonSafely(READING_QUESTIONS_PATH);
-  let validCheckpointKeys = [];
   if (readingQuestions && readingQuestions.checkpoints) {
-    validCheckpointKeys = Object.keys(readingQuestions.checkpoints);
     validateReadingQuestions(readingQuestions);
   }
 
@@ -297,7 +250,7 @@ function runValidation() {
       const filePath = path.join(SCENES_DIR, file);
       const sceneData = readJsonSafely(filePath);
       if (sceneData) {
-        validateScene(sceneData, filePath, validCheckpointKeys);
+        validateScene(sceneData, filePath);
       }
     });
   }

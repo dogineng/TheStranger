@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clapperboard, Film, RotateCcw, Volume2, VolumeX, ShieldAlert } from 'lucide-react';
+import { Clapperboard, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 
 export default function Header({ currentSceneId, currentStage, onReset, soundEnabled, onToggleSound }) {
   const sceneTitles = {
@@ -16,11 +16,10 @@ export default function Header({ currentSceneId, currentStage, onReset, soundEna
     VN_PLAY: '촬영 진행 중 (RECORDING)',
     CUT_SCENE: '촬영 컷 (CUT! OK)',
     ACTOR_CHAT: '배우와의 대화 (INTERVIEW)',
-    SPOILER_CHECK: '스포일러 분기',
     RECORDING: '독서 기록 작성'
   };
 
-  const isVNOrChat = ['VN_PLAY', 'CUT_SCENE', 'ACTOR_CHAT', 'SPOILER_CHECK'].includes(currentStage);
+  const isVNOrChat = ['VN_PLAY', 'CUT_SCENE', 'ACTOR_CHAT'].includes(currentStage);
 
   return (
     <header className="w-full bg-cinema-900/95 border-b border-cinema-800/80 px-4 py-2.5 backdrop-blur-md z-30 flex items-center justify-between transition-all">

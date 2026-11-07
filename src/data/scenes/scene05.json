@@ -43,17 +43,7 @@
       "speaker": "",
       "text": "검사의 논고와 변호인의 변론이 모두 끝났다. 법정에 무거운 침묵이 흐르고, 재판장이 최종 판결문을 손에 든 채 자리에서 일어섰다.",
       "character": null,
-      "next": "node_spoiler_gate"
-    },
-    {
-      "id": "node_spoiler_gate",
-      "type": "spoiler_gate",
-      "warningTitle": "스포일러 주의 (사형 선고 및 최종 결말 안내)",
-      "warningMessage": "재판의 최종 판결(사형 선고 여부)과 그에 따른 소설의 마지막 결말이 곧 공개됩니다. 원작의 결말을 아직 직접 읽지 않았거나 결과를 미리 알고 싶지 않다면, 판결이 내려지기 전 여기서 멈추고 지금까지의 생각만을 정리할 수 있습니다.",
-      "continueButtonText": "최종 판결과 결말까지 지켜보기",
-      "exitButtonText": "여기서 멈추고 지금까지의 감상 기록하기",
-      "continueNext": "node_05_sentence",
-      "earlyExitCheckpoint": "after_scene05_early"
+      "next": "node_05_sentence"
     },
     {
       "id": "node_05_sentence",
