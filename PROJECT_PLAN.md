@@ -258,7 +258,7 @@ flowchart TD
       "뫼르소 본인이 아니라 연기하는 배우 입장에서 고민을 토로한다.",
       "학생의 답변에 대해 맞다/틀리다로 평가하지 않는다.",
       "정답을 제시하지 않고 학생의 관점을 한 뼘 더 확장시키는 후속 질문을 건넨다.",
-      "원작 팩트를 왜곡하지 않으며, 3~4문장 내외로 간결하게 대화한다."
+      "원작 팩트를 왜곡하지 않으며, 대체로 2문장 내외로 간결하게 대화한다."
     ]
   },
   "sceneQuestions": {
@@ -295,25 +295,26 @@ Gemini API 모델명은 클라이언트에서 조작할 수 없으며, 개발 �
 
 export const AI_CONFIG = {
   // 환경변수 GEMINI_MODEL_NAME이 지정되어 있으면 최우선 적용.
-  // 개발 시점 기준 구글 AI 스튜디오 정식 지원 모델인 gemini-2.5-flash를 기본 모델로 권장
-  defaultModel: process.env.GEMINI_MODEL_NAME || 'gemini-2.5-flash',
+  // 기본 모델 gemini-3.5-flash (2026-11-07 기준 설정)
+  defaultModel: process.env.GEMINI_MODEL_NAME || 'gemini-3.5-flash',
   
-  // API 지원 모델 화이트리스트 (구글 Gemini API 호환성 목록)
+  // API 지원 모델 화이트리스트
   supportedModels: [
+    'gemini-3.5-flash',
     'gemini-2.5-flash',
-    'gemini-2.0-flash',
-    'gemini-1.5-flash',
-    'gemini-1.5-pro'
+    'gemini-2.5-pro',
+    'gemini-3-flash-preview'
   ],
 
   // API 404/미지원 오류 발생 시 안전 복구용 폴백 모델
-  fallbackModel: 'gemini-1.5-flash',
+  fallbackModel: 'gemini-2.5-flash',
 
   // 텍스트 생성 하이퍼파라미터
   parameters: {
     temperature: 0.7,
     topP: 0.85,
-    maxOutputTokens: 250 // 배우의 답변 길이 제한
+    maxOutputTokens: 1024, // 추론 토큰이 출력 한도를 소진해 답변이 잘리는 것을 막기 위한 여유
+    thinkingLevel: 'minimal' // 2문장 내외 답변에 깊은 추론이 필요 없으므로 최소화
   }
 };
 
@@ -340,7 +341,10 @@ export function getActiveServerModel() {
    - Vercel 대시보드 (`Settings > Environment Variables`)에서 `GEMINI_MODEL_NAME` 값을 수정합니다.
    - **중요**: 환경변수를 변경한 후에는 반드시 **Vercel 재배포(Redeploy)**를 실행해야 서버리스 런타임에 최신 환경변수가 반영됩니다.
 3. **API 동적 호환성 예외 처리**:
-   - 구글 API에서 특정 모델이 지원 중단되어 404(`models/... is not found`)가 반환되는 경우, 서버리스 함수는 자동으로 `AI_CONFIG.fallbackModel`로 1회 즉시 재시도하여 학생 인터랙션이 끊기지 않도록 방어합니다.
+   - 구글 API에서 특정 모델이 지원 중단되어 404(`models/... is not found`)가 반환되는 경우, 서버리스 함수는 자동으로 `AI_CONFIG.fallbackModel`(`gemini-2.5-flash`)로 1회 즉시 재시도하여 학생 인터랙션이 끊기지 않도록 방어합니다.
+   - 429(분당 한도) 또는 503(과부하)이면 2초 대기 후 1회 재시도합니다.
+4. **추론 파트 제외**:
+   - 응답에서 추론(`thought: true`) 파트는 학생에게 보내지 않고 답변 텍스트만 사용합니다.
 
 ---
 

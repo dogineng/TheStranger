@@ -28,7 +28,7 @@
 
 - **Frontend**: React 18, Vite 6, Tailwind CSS, Lucide Icons, HTML5 2D Canvas
 - **Backend / Proxy**: Vercel Serverless Function (`/api/chat.js`)
-- **AI Model**: Google Gemini API (`gemini-2.5-flash` 기본 권장, `gemini-1.5-flash` 안전 폴백)
+- **AI Model**: Google Gemini API (`gemini-3.5-flash` 기본, `gemini-2.5-flash` 안전 폴백)
 - **Session & Rate Limit Store**: Upstash Redis (REST API) / 로컬 인메모리 스토어 폴백
 - **Verification CLI**: 순수 Node.js 기반 정적 데이터 및 물리 에셋 전수 무결성 검증기
 
@@ -91,7 +91,7 @@ npm install
 cp .env.example .env
 ```
 - `GEMINI_API_KEY`: Google AI Studio에서 발급받은 API 키를 입력합니다. (미입력 시 개발용 모의 응답으로 안전하게 작동)
-- `GEMINI_MODEL_NAME`: 기본값 `gemini-2.5-flash`
+- `GEMINI_MODEL_NAME`: 기본값 `gemini-3.5-flash`
 
 ### 3. 로컬 개발 서버 실행
 ```bash
@@ -132,7 +132,7 @@ npm run dev
 2. [Vercel](https://vercel.com/) 대시보드에서 `New Project`로 저장소를 가져옵니다.
 3. Vercel `Settings > Environment Variables`에 아래 변수를 등록합니다:
    - `GEMINI_API_KEY`: 실제 발급받은 Google Gemini API 키
-   - `GEMINI_MODEL_NAME`: `gemini-2.5-flash`
+   - `GEMINI_MODEL_NAME`: `gemini-3.5-flash`
    - `UPSTASH_REDIS_REST_URL`: (선택) Upstash Redis URL
    - `UPSTASH_REDIS_REST_TOKEN`: (선택) Upstash Redis 토큰
 4. `Deploy` 버튼을 클릭하면 서버리스 API(`/api/chat`)와 정적 웹사이트가 즉시 글로벌 배포됩니다.
