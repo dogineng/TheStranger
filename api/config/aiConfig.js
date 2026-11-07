@@ -4,24 +4,25 @@
 export const AI_CONFIG = {
   // 환경변수 GEMINI_MODEL_NAME이 지정되어 있으면 최우선 적용.
   // 개발 시점 기준 구글 AI 스튜디오 정식 지원 모델인 gemini-2.5-flash를 기본 모델로 권장
-  defaultModel: process.env.GEMINI_MODEL_NAME || 'gemini-2.5-flash',
+  defaultModel: process.env.GEMINI_MODEL_NAME || 'gemini-3.5-flash',
   
-  // API 지원 모델 화이트리스트 (구글 Gemini API 호환성 목록)
+  // API 지원 모델 화이트리스트 (구글 Gemini API 호환성 목록, 2026-11-07 확인)
   supportedModels: [
+    'gemini-3.5-flash',
     'gemini-2.5-flash',
-    'gemini-2.0-flash',
-    'gemini-1.5-flash',
-    'gemini-1.5-pro'
+    'gemini-2.5-pro',
+    'gemini-3-flash-preview'
   ],
 
   // API 404/미지원 오류 발생 시 안전 복구용 폴백 모델
-  fallbackModel: 'gemini-1.5-flash',
+  fallbackModel: 'gemini-2.5-flash',
 
   // 텍스트 생성 하이퍼파라미터
   parameters: {
     temperature: 0.7,
     topP: 0.85,
-    maxOutputTokens: 250 // 배우의 답변 길이 제한
+    maxOutputTokens: 400, // 2문장(최대 150자) 답변 + 추론/한국어 토큰 여유분
+    thinkingLevel: 'low' // 추론 토큰 소진으로 응답이 잘리는 것을 방지
   }
 };
 

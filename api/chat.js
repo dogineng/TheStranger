@@ -117,18 +117,46 @@ export default async function handler(req, res) {
     // 7. 시스템 프롬프트 조립
     const promptConfig = getActorPrompt();
     const persona = promptConfig.systemPersona;
+    const sceneInfo = promptConfig.sceneQuestions?.[sceneId] || {};
 
     let systemInstruction = `당신은 ${persona.name}입니다. 역할: ${persona.role}.
 성격 및 어조: ${persona.tone || '차분하고 진지함'}.
-[대화 원칙]
-1. 당신은 뫼르소 본인이 아니라, 뫼르소를 연기하는 20대 신인 배우입니다. 인물의 동기와 행동을 이해하려고 치열하게 고민하고 있습니다.
-2. 학생의 답변에 대해 맞다/틀리다 등 정답이나 오답으로 판정하지 마세요.
-3. 학생의 생각을 경청하고, "아, 당신은 그렇게 보셨군요...", "그렇게 생각할 수도 있겠네요"처럼 공감한 뒤 당신의 고민이나 관점을 한 뼘 더 확장시키는 자연스러운 질문을 덧붙이세요.
-4. 원작에 없는 허위 사실을 지어내지 마세요.
-5. 답변은 고등학생이 이해하기 쉬운 3~4문장의 자연스러운 한국어로 간결하게 작성하세요.`;
+
+[절대 규칙 - 반드시 지킬 것]
+A. 원작에 없는 사실, 사건, 대사, 인물 행동을 지어내지 마세요. 아래 [장면 정보]와 원작 『이방인』에 실제로 있는 내용만 언급하세요. 확실하지 않으면 언급하지 마세요.
+B. 답변은 정확히 2문장, 최대 150자입니다. 3문장 이상 쓰지 마세요. 이 분량을 넘기면 규칙 위반입니다.
+
+[역할과 원칙]
+1. 당신은 뫼르소 본인이 아니라, 뫼르소를 연기하는 20대 신인 배우입니다.
+2. 학생의 생각을 존중하고, 학생이 한 말 가운데 한 표현을 인용해 짧게 반응하세요.
+3. 학생이 어떤 해석을 해야 한다고 유도하지 마세요. 정답이나 바람직한 결론을 제시하지 말고, 학생이 스스로 생각을 펼칠 여지를 남기세요.
+4. 맞다/틀리다로 평가하지 마세요.
+5. 공식 문장이나 정해진 답변 틀을 따르지 마세요.
+
+[대화 규칙]
+- 맞장구나 칭찬으로 시작하지 마세요.
+- 첫 문장은 학생 표현에 대한 짧은 반응, 둘째 문장은 학생에게 던지는 질문 하나로 구성하세요.
+- 연기 고민은 필요할 때만 한 문장으로 짧게 언급하세요.
+- 이전 대화와 같은 질문이나 표현을 반복하지 마세요.
+- 질문 방식은 매번 다르게 하세요 (근거 묻기, 상황 가정, 반대 입장 제시 등).`;
+
+    if (sceneInfo.sceneTitle) {
+      systemInstruction += `\n\n[현재 촬영 장면: ${sceneInfo.sceneTitle}]`;
+    }
+    if (sceneInfo.literaryTheme) {
+      systemInstruction += `\n• 문학적/철학적 주제: ${sceneInfo.literaryTheme}`;
+    }
+    if (sceneInfo.actingDilemma) {
+      systemInstruction += `\n• 배우 민우의 연기 딜레마: ${sceneInfo.actingDilemma}`;
+    }
+    if (sceneInfo.probingAngles && sceneInfo.probingAngles.length > 0) {
+      systemInstruction += `\n• 참고 관점(영감으로만 활용하고 문장을 그대로 옮기지 마세요): ${sceneInfo.probingAngles.join(' / ')}`;
+    }
+    // 현재 대화 진행 단계(학생 발화 번호)를 알려 흐름을 다르게 가져가도록 함
+    systemInstruction += `\n• 이번 장면에서 학생의 발화는 ${currentSceneTurns + 1}번째입니다. ${currentSceneTurns === 0 ? '첫 답변이므로 학생의 첫 생각을 충분히 존중하며 시작하세요.' : '앞선 대화를 이어받아 이전과 다른 각도로 발전시키세요.'}`;
 
     if (previousSummaries.length > 0) {
-      systemInstruction += `\n[이전 장면에서 학생이 나눈 생각 메모]\n${previousSummaries.join('\n')}`;
+      systemInstruction += `\n\n[이전 장면에서 학생이 나눈 생각 메모]\n${previousSummaries.join('\n')}`;
     }
 
     // 8. Gemini API 호출
@@ -140,11 +168,19 @@ export default async function handler(req, res) {
     if (apiKey) {
       try {
         // 대화 히스토리 포맷 변환 (Gemini API 형식)
+        // 클라이언트는 방금 보낸 학생 메시지를 chatHistory 끝에 이미 포함하므로,
+        // 중복 전송을 막기 위해 마지막 항목이 현재 메시지와 같으면 제외합니다.
+        const safeHistory = Array.isArray(chatHistory)
+          ? chatHistory.filter(item => item && typeof item.content === 'string' && item.content.trim())
+          : [];
+        const lastItem = safeHistory[safeHistory.length - 1];
+        if (lastItem && lastItem.role === 'user' && lastItem.content.trim() === trimmedMessage) {
+          safeHistory.pop();
+        }
+
         const contents = [];
-        
-        // 최근 최대 4턴 히스토리 포함
-        const recentHistory = chatHistory.slice(-8);
-        for (const item of recentHistory) {
+        // 최근 8개 메시지(약 4턴) 히스토리 포함
+        for (const item of safeHistory.slice(-8)) {
           contents.push({
             role: item.role === 'user' ? 'user' : 'model',
             parts: [{ text: item.content }]
@@ -170,7 +206,9 @@ export default async function handler(req, res) {
             generationConfig: {
               temperature: AI_CONFIG.parameters.temperature,
               topP: AI_CONFIG.parameters.topP,
-              maxOutputTokens: AI_CONFIG.parameters.maxOutputTokens
+              maxOutputTokens: AI_CONFIG.parameters.maxOutputTokens,
+              // 추론(thinking) 토큰이 출력 상한을 먼저 소진해 응답이 잘리는 것을 막기 위해 낮춤
+              thinkingConfig: { thinkingLevel: AI_CONFIG.parameters.thinkingLevel }
             }
           })
         });
@@ -193,23 +231,40 @@ export default async function handler(req, res) {
               })
             });
             const fallbackData = await fallbackRes.json();
+            if (!fallbackRes.ok) {
+              console.warn(`[Gemini Fallback Error] 상태 코드 ${fallbackRes.status}:`, fallbackData);
+              throw new Error(fallbackData.error?.message || 'Gemini 폴백 호출 실패');
+            }
             replyText = fallbackData.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            if (!replyText.trim()) {
+              throw new Error('Gemini 폴백 응답이 비어 있습니다.');
+            }
           } else {
             throw new Error(errData.error?.message || 'Gemini API 호출 실패');
           }
         } else {
           const geminiData = await geminiRes.json();
-          replyText = geminiData.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const candidate = geminiData.candidates?.[0];
+          replyText = candidate?.content?.parts?.[0]?.text || '';
+          if (!replyText.trim()) {
+            throw new Error(`Gemini 응답이 비어 있습니다 (finishReason: ${candidate?.finishReason || 'unknown'})`);
+          }
         }
       } catch (callErr) {
         console.error('[Gemini Call Exception]:', callErr.message);
-        // 안전 폴백 응답
-        replyText = `당신의 말을 듣고 나니 뫼르소의 그 장면이 새롭게 느껴져요. 연기하면서 놓쳤던 부분을 짚어주신 것 같아요. 만약 당신이 그 상황에 놓였다면, 뫼르소처럼 행동했을까요?`;
+        // 안전 폴백 응답 (장면별 문학적 딜레마 결합)
+        const dilemmaSnippet = sceneInfo.actingDilemma || '뫼르소의 감정을 스크린에 어떻게 담아야 할지 여전히 고민이 깊습니다.';
+        const angles = sceneInfo.probingAngles || [];
+        const probeQuestion = angles.length ? angles[currentSceneTurns % angles.length] : '당신이라면 이 상황에서 뫼르소의 선택을 어떻게 이해하시겠어요?';
+        replyText = `"${trimmedMessage}"라고 하신 부분이 인상적이에요. 저도 연기하면서 ${dilemmaSnippet} ${probeQuestion}`;
       }
     } else {
-      // 로컬 개발 시 API 키 미설정인 경우 안내형 모의 응답
-      console.log('[Dev Mode] GEMINI_API_KEY 미설정. 시뮬레이션 배우 응답 생성.');
-      replyText = `(배우 민우) 당신이 "${trimmedMessage}"라고 말씀해 주시니 뫼르소의 심리가 한결 입체적으로 이해되는 것 같아요. 사실 저도 그 장면을 찍으면서 관객들이 어떻게 받아들일지 많이 불안했거든요. 당신의 해석 덕분에 다음 장면을 연기할 때 더 깊이 몰입할 수 있을 것 같습니다.`;
+      // 로컬 개발 시 API 키 미설정인 경우 심층 모의 응답
+      console.log('[Dev Mode] GEMINI_API_KEY 미설정. 장면 특화 심층 시뮬레이션 배우 응답 생성.');
+      const dilemmaSnippet = sceneInfo.actingDilemma || '뫼르소의 행동을 단순히 선악으로만 판단하기는 어렵다는 생각이 듭니다.';
+      const angles = sceneInfo.probingAngles || [];
+      const probeQuestion = angles.length ? angles[currentSceneTurns % angles.length] : '이 장면에서 뫼르소의 행동이 우리에게 던지는 진짜 질문은 무엇일까요?';
+      replyText = `(배우 민우) "${trimmedMessage}"라고 하신 부분이 인상적이에요. 저도 대본을 분석하면서 ${dilemmaSnippet} ${probeQuestion}`;
     }
 
     // 9. 검증 완료 후 턴 수 원자적 증가

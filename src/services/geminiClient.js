@@ -3,6 +3,8 @@
  * 프론트엔드 -> 서버리스 /api/chat 통신 서비스
  */
 
+import actorPromptData from '../data/actorPrompt.json';
+
 const SESSION_KEY = 'the_stranger_session_id';
 
 /**
@@ -66,10 +68,15 @@ export async function sendActorMessage({
   } catch (err) {
     console.warn('[Gemini Client Warning] 서버리스 엔드포인트 직접 호출 불가 (로컬 Vite 프리뷰 환경):', err.message);
 
-    // 로컬 Vite 단독 개발 환경(서버리스 미기동 상태)에서의 정교한 시뮬레이션 응답
+    // 로컬 Vite 단독 개발 환경(서버리스 미기동 상태)에서의 정교한 심층 시뮬레이션 응답
+    const sceneInfo = actorPromptData.sceneQuestions?.[sceneId] || {};
+    const dilemmaSnippet = sceneInfo.actingDilemma || '인물의 동기를 단순히 선악의 잣대로 규정하기 어렵다는 고민이 계속 들었습니다.';
+    const angles = sceneInfo.probingAngles || [];
+    const probeQuestion = angles.length ? angles[Math.floor(Math.random() * angles.length)] : '당신이라면 이 상황에서 뫼르소의 선택과 태도를 어떻게 해석하시겠어요?';
+
     return {
       success: true,
-      reply: `(배우 민우) 당신이 남겨주신 생각, "${userMessage}"라는 말을 들으니 뫼르소의 그 장면이 새롭게 느껴져요. 대본을 보면서 왜 그렇게 행동했을까 막막했는데, 당신의 해석이 큰 힌트가 되었습니다. 혹시 뫼르소가 그렇게 행동할 수밖에 없었던 또 다른 이유가 있을까요?`,
+      reply: `(배우 민우) "${userMessage}"라고 하신 부분이 인상적이에요. 저도 대본을 연구하면서 ${dilemmaSnippet} ${probeQuestion}`,
       currentSceneTurns: 1,
       maxTurnsPerScene: 5
     };
