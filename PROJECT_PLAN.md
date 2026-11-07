@@ -36,7 +36,7 @@ C:\antigravity\TheStranger\
 │   │       └── placeholder-char.png
 │   └── favicon.ico
 ├── scripts/
-│   └── validateContent.js        # 노드 타입별 필수속성, 에셋경로, 스포일러게이트 CLI 전수 검증 모듈
+│   └── validateContent.js        # 노드 타입별 필수속성, 에셋경로 CLI 전수 검증 모듈
 ├── src/
 │   ├── assets/                   # 내장 아이콘 및 폰트 정의
 │   ├── components/
@@ -57,15 +57,13 @@ C:\antigravity\TheStranger\
 │   │   ├── reading-record/
 │   │   │   ├── ReadingRecordView.jsx # 성찰 질문 답변 및 자유 메모 작성
 │   │   │   └── ExportActions.jsx     # TXT / 이미지(PNG/Canvas) 내보내기
-│   │   └── spoiler/
-│   │       └── SpoilerGateModal.jsx  # 해변 살인 직전 / 법정 사형 선고 직전 스포일러 방지 모달
 │   ├── data/
 │   │   ├── scenes/                   # 장면별 독립 JSON 스크립트
 │   │   │   ├── scene01.json          # 어머니의 장례식
 │   │   │   ├── scene02.json          # 마리와의 관계
-│   │   │   ├── scene03.json          # 해변의 사건 (살인 직전 spoiler_gate 포함)
+│   │   │   ├── scene03.json          # 해변의 사건
 │   │   │   ├── scene04.json          # 법정과 재판
-│   │   │   └── scene05.json          # 마지막 대화 (사형 선고 직전 spoiler_gate 포함)
+│   │   │   └── scene05.json          # 마지막 대화
 │   │   ├── readingQuestions.json     # 단계별/최종 성찰 질문 데이터
 │   │   └── actorPrompt.json          # AI 배우 페르소나 및 장면별 앵커 질문
 │   ├── services/
@@ -90,7 +88,7 @@ C:\antigravity\TheStranger\
 ## 2. 주요 화면 구성 및 사용자 흐름
 
 사용자는 **영화 촬영장의 관찰자(스크립터/조감독 관점)**로 참여합니다.
-스포일러 방지 선택은 작품의 치명적인 사건(Scene 3의 아랍인 살해) 또는 최종 결말(Scene 5의 법정 사형 선고)이 화면에 묘사되거나 배우와의 대화에서 언급되기 **"직전"**에 실행됩니다.
+(기획 변경) 초기 기획의 스포일러 방지 선택 기능은 삭제되었습니다. 모든 장면은 원작 흐름대로 끝까지 재생됩니다.
 
 ### 2-1. 전체 플로우차트
 
@@ -106,12 +104,12 @@ flowchart TD
     NODE_CHECK -- "일반 대사 / 내레이션 / 선택지" --> DIALOGUE_PLAY["대사/선택지 진행"]
     DIALOGUE_PLAY --> VN_ENGINE
     
-    NODE_CHECK -- "spoiler_gate (Scene 3 살인 직전 / Scene 5 사형 선고 직전)" --> SPOILER_MODAL["스포일러 안내 및 진행 여부 확인"]
+
     
-    SPOILER_MODAL -- "여기서 멈추기 (조기 종료)" --> RECORD_EARLY["중간 독서 기록 화면으로 즉시 이동 (사형 선고/결말/사건 암시 완전 차단)"]
+
     
-    SPOILER_MODAL -- "계속 진행하기" --> SPOILER_PROCEED["사건/사형 선고 및 결말 장면 본격 재현"]
-    SPOILER_PROCEED --> VN_ENGINE
+
+
     
     NODE_CHECK -- "scene_end (장면 종료)" --> CUT_ACTION["5. 'CUT! OK!' 촬영 종료 슬레이트 연출"]
     
@@ -121,24 +119,15 @@ flowchart TD
     CHAT_DONE -- "다음 장면 존재" --> SCENE_START
     CHAT_DONE -- "모든 장면 완료 (Scene 5 완주)" --> RECORD_FINAL["7. 최종 독서 기록 & 성찰 질문"]
     
-    RECORD_EARLY --> EXPORT["8. 독서 기록 내보내기 (TXT / 이미지)"]
     RECORD_FINAL --> EXPORT
     EXPORT --> FINISH(["프로젝트 종료"])
 ```
 
-### 2-2. 장면별 스포일러 게이트 및 전/후 구분 상세 원칙
+### 2-2. (삭제됨) 장면별 스포일러 게이트 원칙
 
-#### [1] Scene 03 (해변의 사건)
-- **게이트 이전 (Pre-Spoiler)**: 뫼르소가 해변을 거닐며 태양의 작열하는 열기와 피로감을 느끼고, 샘가 그늘에서 아랍인과 마주치는 긴장감 있는 대치 직전까지 재생.
-- **스포일러 게이트 (`node_spoiler_gate`)**: 권총을 꺼내기 직전 안내 모달 노출.
-- **계속 진행 (Post-Spoiler)**: 태양빛의 번쩍임, 방아쇠를 당김, 4발의 추가 발사 연출 진행 → 촬영 컷 연출 → AI 대화(사건 충동과 행동 토론) → Scene 04로 이동.
-- **여기서 멈추기 (Early Exit)**: 살인 사건을 전혀 보여주지 않고 즉시 중간 독서 기록(`after_scene03_early`)으로 이동. (총격, 살인, 체포, 재판 등의 단어를 일체 차단).
+2026-11 결정: 스포일러 게이트와 조기 종료 기능은 삭제되었습니다. 아래 항목은 폐기된 초기 기획의 기록입니다.
 
-#### [2] Scene 05 (법정과 마지막 선택)
-- **게이트 이전 (Pre-Spoiler)**: 법정에서 뫼르소의 재판이 진행되는 장면 재현. 검사의 준엄한 논고("어머니 장례식에서 눈물 한 방울 흘리지 않은 자"), 변호인의 변론 등 치열한 재판 과정이 끝난 뒤, **재판장이 사형 선고를 내리기 직전**까지 재생.
-- **스포일러 게이트 (`node_spoiler_gate`)**: 사형 선고가 낭독되기 직전에 스포일러 안내 모달 노출.
-- **계속 진행 (Post-Spoiler)**: 재판장의 사형 선고 낭독("프랑스 인민의 이름으로 피고인의 목을 벨 것을 선고합니다.") → 감옥 독방으로 배경 전환 → 사제와의 대립 및 '세계의 정다운 무관심'을 깨닫는 마지막 독백 재현 → 촬영 컷 연출 → AI 배우와의 최종 대화 → 최종 독서 기록(`final_complete`).
-- **여기서 멈추기 (Early Exit)**: **사형 선고와 이후 결말을 일체 공개하지 않음.** 지금까지의 재판 과정 및 사회적 평가에 대한 생각만을 기록하는 중간 독서 기록(`after_scene05_early`)으로 즉시 이동 후 종료. 사형 선고 여부나 결말을 유추할 수 있는 정보(처형, 단두대, 죽음, 사제 등)는 화면과 질문에 일체 노출되지 않음.
+(삭제됨) 두 장면 모두 스포일러 게이트 없이 원작 흐름대로 재생됩니다. Scene 03은 샘가의 대치 후 총격 연출로, Scene 05는 재판장의 사형 선고 후 독방 독백으로 이어집니다.
 
 ---
 
@@ -153,10 +142,9 @@ flowchart TD
 | **`narration`** | `id`, `type`, `text`, `next` | `text`: 비어있지 않은 문자열<br>`next`: 유효한 다음 노드 ID 또는 `node_end` |
 | **`dialogue`** | `id`, `type`, `speaker`, `text`, `character`, `next` | `speaker`: 화자명<br>`character`: `{ id, image, position }` (`position`은 `left`, `right`, `center` 중 하나)<br>`next`: 유효한 다음 노드 ID |
 | **`choice`** | `id`, `type`, `speaker`, `text`, `choices` | `choices`: 최소 2개 이상의 선택지 배열<br>각 선택지는 `{ text: string, nextNodeId: string }` 필수 |
-| **`spoiler_gate`** | `id`, `type`, `warningTitle`, `warningMessage`, `continueButtonText`, `exitButtonText`, `continueNext`, `earlyExitCheckpoint` | `continueNext`: 유효한 다음 노드 ID<br>`earlyExitCheckpoint`: `readingQuestions.json`에 실제 존재하는 체크포인트 키 |
 | **`scene_end`** | `id`, `type`, `transition`, `nextStep` | `transition`: 연출명 (예: `clapperboard`)<br>`nextStep`: `ai_chat` \| `next_scene` \| `finish` |
 
-### 3-2. Scene 05 스포일러 분기 JSON 구조 (`src/data/scenes/scene05.json`)
+### 3-2. Scene 05 JSON 구조 (`src/data/scenes/scene05.json`, 스포일러 게이트 삭제 후)
 
 ```json
 {
@@ -204,17 +192,7 @@ flowchart TD
       "speaker": "",
       "text": "검사의 논고와 변호인의 변론이 모두 끝났다. 법정에 무거운 침묵이 흐르고, 재판장이 최종 판결문을 손에 든 채 자리에서 일어섰다.",
       "character": null,
-      "next": "node_spoiler_gate"
-    },
-    {
-      "id": "node_spoiler_gate",
-      "type": "spoiler_gate",
-      "warningTitle": "스포일러 주의 (사형 선고 및 최종 결말 안내)",
-      "warningMessage": "재판의 최종 판결(사형 선고 여부)과 그에 따른 소설의 마지막 결말이 곧 공개됩니다. 원작의 결말을 아직 직접 읽지 않았거나 결과를 미리 알고 싶지 않다면, 판결이 내려지기 전 여기서 멈추고 지금까지의 생각만을 정리할 수 있습니다.",
-      "continueButtonText": "최종 판결과 결말까지 지켜보기",
-      "exitButtonText": "여기서 멈추고 지금까지의 감상 기록하기",
-      "continueNext": "node_05_sentence",
-      "earlyExitCheckpoint": "after_scene05_early"
+      "next": "node_05_sentence"
     },
     {
       "id": "node_05_sentence",
@@ -248,29 +226,11 @@ flowchart TD
 
 ### 3-3. 독서 기록 질문 스키마 (`src/data/readingQuestions.json`)
 
-사형 선고 직전 조기 종료(`after_scene05_early`)를 선택한 학생에게는 **사형 선고, 처형, 단두대, 죽음, 사제 등 결말을 유추할 수 있는 키워드가 일체 배제**된 질문을 제공합니다.
+(기획 변경) 조기 종료 체크포인트(`after_scene03_early`, `after_scene05_early`)는 삭제되었습니다. 독서 기록은 `final_complete` 하나만 사용합니다.
 
 ```json
 {
   "checkpoints": {
-    "after_scene03_early": {
-      "stageTitle": "해변의 사건 직전 기록",
-      "description": "사건의 전말을 마주하기 전, 지금까지 관찰한 뫼르소에 대한 나의 생각입니다.",
-      "questions": [
-        { "id": "q1", "text": "지금까지 뫼르소를 어떤 사람이라고 생각했나요?" },
-        { "id": "q2", "text": "뫼르소의 행동 중 가장 이해하기 어려웠던 부분은 무엇인가요?" },
-        { "id": "q3", "text": "작품을 읽으면서 더 알고 싶어진 점이 있나요?" }
-      ]
-    },
-    "after_scene05_early": {
-      "stageTitle": "사형 선고 직전 기록 (재판 과정 직후)",
-      "description": "최종 판결이 내려지기 전, 법정에서 목격한 뫼르소의 모습과 사회의 시선에 대한 나의 생각입니다.",
-      "questions": [
-        { "id": "q1", "text": "검사는 뫼르소가 어머니 장례식에서 보인 태도를 문제 삼아 그를 비난합니다. 살인 사건 자체보다 평소 태도를 더 무겁게 다루는 재판 과정에 대해 어떻게 생각하나요?" },
-        { "id": "q2", "text": "변호인과 검사가 뫼르소의 성격을 각자의 논리로 규정하려 할 때, 뫼르소라는 인물에 대해 어떤 인상을 받았나요?" },
-        { "id": "q3", "text": "만약 여러분이 법정의 배심원이라면, 사회의 규칙과 솔직함 사이에서 갈등하는 뫼르소를 어떻게 판단했을까요?" }
-      ]
-    },
     "final_complete": {
       "stageTitle": "최종 감상 기록: 부조리와 타인",
       "description": "모든 장면을 끝까지 관찰한 후 작성하는 깊이 있는 독서 기록입니다.",
@@ -286,7 +246,7 @@ flowchart TD
 
 ### 3-4. AI 배우 설정 및 프롬프트 (`src/data/actorPrompt.json`)
 
-조기 종료한 학생은 AI 배우와의 대화를 거치지 않고 독서 기록 화면으로 즉시 이동하므로 대화 중 스포일러가 원천 차단됩니다. 완주한 학생에게만 아래의 Scene 05 앵커 질문이 제시됩니다.
+모든 학생이 5개 장면을 끝까지 완주하며, 각 장면 뒤 AI 배우와 대화합니다. 장면별 앵커 질문은 아래와 같습니다.
 
 ```json
 {
@@ -455,16 +415,12 @@ export const RATE_LIMIT_CONFIG = {
    - `narration`: `text`(문자열), `next`(문자열) 필수.
    - `dialogue`: `speaker`, `text`, `character.id`, `character.image`, `character.position`(`left|right|center`), `next` 필수.
    - `choice`: `choices` 배열 내 각 항목의 `text`, `nextNodeId` 필수.
-   - `spoiler_gate`: `warningTitle`, `warningMessage`, `continueButtonText`, `exitButtonText`, `continueNext`, `earlyExitCheckpoint` 필수.
+
    - `scene_end`: `transition`, `nextStep`(`ai_chat|next_scene|finish`) 필수.
 2. **장면 간 전이 및 순서 무결성**:
    - `scene01`부터 `scene05`까지 연속성 확인.
    - 각 장면의 `scene_end` 노드의 `nextStep`이 올바르게 선언되었는지 검사.
-3. **스포일러 게이트 위치 및 조기 종료 경로 검증 (사형 선고 직전 규칙 포함)**:
-   - `scene03`: 살인 행위 노드보다 앞서 `spoiler_gate`가 위치하는지 검사.
-   - `scene05`: **재판장의 사형 선고 낭독 노드보다 앞서 `spoiler_gate`가 반드시 위치**하는지 물리적 노드 순서(`nodes.indexOf(gate) < nodes.indexOf(sentenceNode)`) 검증.
-   - `earlyExitCheckpoint`가 [src/data/readingQuestions.json](file:///C:/antigravity/TheStranger/src/data/readingQuestions.json)에 정의된 실제 키(`after_scene03_early`, `after_scene05_early`)와 100% 일치하는지 검증.
-   - `after_scene05_early`의 질문 텍스트에 사형, 처형, 단두대, 죽음, 사제 등 **결말 암시 금지 키워드(Forbidden Keywords)**가 포함되어 있지 않은지 텍스트 필터 전수 검사.
+3. (삭제됨) 스포일러 게이트 위치 및 조기 종료 경로 검증은 기능 삭제에 따라 제거되었습니다.
 4. **이미지 에셋 경로 및 디렉토리 경계(Path Traversal 방지) 검사**:
    - 모든 이미지 경로가 반드시 `/images/`로 시작하는지 검사.
    - `public/images/` 폴더 범위를 벗어난 경로(`../` 등) 참조 원천 차단.
@@ -486,10 +442,10 @@ npm run validate:content
 | :--- | :--- | :--- |
 | **PHASE 1** | **기획 확정 및 프로젝트 스캐폴딩**<br>- Vite + React 프로젝트 생성<br>- Tailwind CSS & 디자인 토큰 설정<br>- `scripts/validateContent.js` CLI 검증기 기본 골격 구축 | 빌드 정상 동작 및 프로젝트 베이스라인 확보 |
 | **PHASE 2** | **기본 UI 및 화면 뼈대 구현**<br>- 시네마틱 레터박스 레이아웃<br>- 타이틀 및 작품 소개 화면<br>- 진행 헤더 및 슬레이트 인디케이터 | 타이틀 -> 인트로 -> 메인 뷰포트 전환 UX 검증 |
-| **PHASE 3** | **비주얼 노벨 엔진 & 스포일러 게이트 구현**<br>- 노드 파서 (대사/내레이션/선택지/스포일러게이트/종료)<br>- 해변 살인 직전 / 법정 사형 선고 직전 스포일러 모달 및 조기 종료 분기<br>- 슬레이트 'CUT!' 화면 전환 연출 | `scene03.json`, `scene05.json` 스포일러 사전 차단 완벽 구동 |
+| **PHASE 3** | **비주얼 노벨 엔진 구현**<br>- 노드 파서 (대사/내레이션/선택지/종료)<br>- 슬레이트 'CUT!' 화면 전환 연출<br>- (삭제됨) 스포일러 게이트 및 조기 종료 분기 | 5개 장면 정적 JSON 재생 검증 |
 | **PHASE 4** | **이미지 에셋 시스템 구축**<br>- 에셋 폴더 구조화 및 가상 플레이스홀더 배치<br>- `<ImageWithFallback />` 에러 핸들링<br>- 반응형 인물 앵커링 & 배경 핏팅 | 이미지 미존재 시에도 깨짐 없이 UI 유지 확인 |
 | **PHASE 5** | **AI 배우 대화 서버리스 연동 및 Redis 사용량 제어**<br>- `/api/chat.js` 엔드포인트 구현 (최신 모델 연동, 턴수/토큰 제한)<br>- Upstash Redis 세션 카운트 및 턴 제한 강제<br>- 턴 수 제한 초과 시 교육적 안내 문구 및 입력 차단 | 안전한 챗봇 티키타카 & 장면당 5턴/세션 25턴 제한 검증 |
-| **PHASE 6** | **독서 기록 및 데이터 내보내기 시스템**<br>- `readingQuestions.json` 연동 메모 폼 (조기종료/최종 구분)<br>- TXT / Canvas 이미지 내보내기 구현<br>- 조기 종료 시 사형 선고/결말 미노출 검증 | 조기 종료 시 결말 암시 없이 파일 다운로드 검증 |
+| **PHASE 6** | **독서 기록 및 데이터 내보내기 시스템**<br>- `readingQuestions.json` 연동 메모 폼 (최종 기록 1종)<br>- TXT / Canvas 이미지 내보내기 구현 | 파일 다운로드 검증 |
 | **PHASE 7** | **전체 5개 장면 콘텐츠 연동 및 전수 검증**<br>- Scene 01~05 JSON 완비<br>- `npm run validate:content` 전수 통과<br>- 모바일 가상 키보드 및 PC 반응형 테스트 | 5개 전 장면 플레이스루 및 CLI 무결성 통과 |
 | **PHASE 8** | **GitHub 연동, Vercel 배포 및 가이드 작성**<br>- Vercel 배포 파이프라인 연결<br>- 환경변수(`GEMINI_API_KEY`, `GEMINI_MODEL_NAME`, Redis 설정) 등록<br>- 사용자용 `CONTENT_CUSTOMIZATION_GUIDE.md` 작성 | 실서버 웹 링크 배포 및 최종 완료 보고 |
 

@@ -15,11 +15,11 @@
 | :--- | :---: | :--- |
 | **PHASE 1. 기획 확정 및 프로젝트 스캐폴딩** | **완료** | • 마스터 플랜 문서([PROJECT_PLAN.md](file:///C:/antigravity/TheStranger/PROJECT_PLAN.md)) 확정<br>• Vite + React 18 + Tailwind CSS 빌드 환경 및 디자인 토큰 구축<br>• 서버 설정 파일 및 CLI 무결성 검증기 스캐폴딩 |
 | **PHASE 2. 기본 UI 및 화면 뼈대 구현** | **완료** | • 시네마틱 16:9 통합 뷰포트 ([CinematicLayout.jsx](file:///C:/antigravity/TheStranger/src/components/common/CinematicLayout.jsx))<br>• 타이틀 오프닝 및 프로젝트 안내 모달 ([TitleScreen.jsx](file:///C:/antigravity/TheStranger/src/components/common/TitleScreen.jsx))<br>• 관찰자 현장 브리핑 ([IntroScreen.jsx](file:///C:/antigravity/TheStranger/src/components/common/IntroScreen.jsx))<br>• 슬레이트 헤더 및 5개 장면 진행 인디케이터 ([Header.jsx](file:///C:/antigravity/TheStranger/src/components/common/Header.jsx), [ProgressIndicator.jsx](file:///C:/antigravity/TheStranger/src/components/common/ProgressIndicator.jsx)) |
-| **PHASE 3. 비주얼 노벨 엔진 & 스포일러 게이트** | **완료** | • 정적 스크립트 노드 순회 엔진 ([scriptEngine.js](file:///C:/antigravity/TheStranger/src/utils/scriptEngine.js))<br>• 25ms 타자기 자막창 및 대사 로그 모달 ([DialogueBox.jsx](file:///C:/antigravity/TheStranger/src/components/visual-novel/DialogueBox.jsx))<br>• 인물 스프라이트 렌더러 ([CharacterLayer.jsx](file:///C:/antigravity/TheStranger/src/components/visual-novel/CharacterLayer.jsx))<br>• 관찰자 선택지 분기 ([ChoiceSelector.jsx](file:///C:/antigravity/TheStranger/src/components/visual-novel/ChoiceSelector.jsx))<br>• 스포일러 차단 게이트 모달 ([SpoilerGateModal.jsx](file:///C:/antigravity/TheStranger/src/components/spoiler/SpoilerGateModal.jsx))<br>• 슬레이트 "CUT! OK!" 연출 ([ClapperTransition.jsx](file:///C:/antigravity/TheStranger/src/components/common/ClapperTransition.jsx))<br>• 5개 전 장면 정적 JSON 스크립트 구축 ([src/data/scenes/](file:///C:/antigravity/TheStranger/src/data/scenes)) |
+| **PHASE 3. 비주얼 노벨 엔진** | **완료** | • 정적 스크립트 노드 순회 엔진 ([scriptEngine.js](file:///C:/antigravity/TheStranger/src/utils/scriptEngine.js))<br>• 25ms 타자기 자막창 및 대사 로그 모달 ([DialogueBox.jsx](file:///C:/antigravity/TheStranger/src/components/visual-novel/DialogueBox.jsx))<br>• 인물 스프라이트 렌더러 ([CharacterLayer.jsx](file:///C:/antigravity/TheStranger/src/components/visual-novel/CharacterLayer.jsx))<br>• 관찰자 선택지 분기 ([ChoiceSelector.jsx](file:///C:/antigravity/TheStranger/src/components/visual-novel/ChoiceSelector.jsx))<br>• (삭제됨) 스포일러 차단 게이트 모달<br>• 슬레이트 "CUT! OK!" 연출 ([ClapperTransition.jsx](file:///C:/antigravity/TheStranger/src/components/common/ClapperTransition.jsx))<br>• 5개 전 장면 정적 JSON 스크립트 구축 ([src/data/scenes/](file:///C:/antigravity/TheStranger/src/data/scenes)) |
 | **PHASE 4. 이미지 에셋 시스템 구축** | **완료** | • 순수 Node.js `zlib` 기반 무외부의존 플레이스홀더 생성기 ([generatePlaceholderAssets.js](file:///C:/antigravity/TheStranger/scripts/generatePlaceholderAssets.js))<br>• 배경 3종, 인물 8종, UI/트랜지션 3종 에셋 탑재 ([public/images/](file:///C:/antigravity/TheStranger/public/images))<br>• 이미지 404 결함 방지 대체 컴포넌트 ([ImageWithFallback.jsx](file:///C:/antigravity/TheStranger/src/components/common/ImageWithFallback.jsx)) |
 | **PHASE 5. AI 배우 대화 서버리스 연동** | **완료** | • Vercel Serverless Function 프록시 ([api/chat.js](file:///C:/antigravity/TheStranger/api/chat.js))<br>• 세션 턴 수/레이트 리밋/중복 발화 차단 스토어 ([sessionStore.js](file:///C:/antigravity/TheStranger/api/utils/sessionStore.js))<br>• 배우 대기실 1:1 대화 모달 ([ActorChatModal.jsx](file:///C:/antigravity/TheStranger/src/components/ai-chat/ActorChatModal.jsx))<br>• 타임라인, 입력창, 턴 수(5턴) 소진 시 자동 안내 및 입력 비활성화 ([ChatInput.jsx](file:///C:/antigravity/TheStranger/src/components/ai-chat/ChatInput.jsx))<br>• 장면 간 학생 생각 자동 요약 인계 로직 탑재 |
-| **PHASE 6. 독서 기록 및 2종 내보내기 구현** | **완료** | • 3종 체크포인트(조기 종료 2종, 최종 완주 1종) 선택형 성찰 질문 폼 ([ReadingRecordView.jsx](file:///C:/antigravity/TheStranger/src/components/reading-record/ReadingRecordView.jsx))<br>• 형식 없는 자유 감상 메모(Free Notes) 기능<br>• **TXT 파일 즉시 다운로드 엔진** (`exportToTxt`)<br>• **HTML5 캔버스 기반 1200x1600 고해상도 PNG 카드 내보내기** (`exportToImageCard`)<br>• 브라우저 로컬 상태 관리 및 개인정보 보호 안내 배치 |
-| **PHASE 7. 콘텐츠 전수 연동 및 E2E 테스트** | **완료** | • 42개 검증 항목 자동화 E2E 플레이스루 테스트 ([testPlaythrough.js](file:///C:/antigravity/TheStranger/scripts/testPlaythrough.js)) 통과 (Pass)<br>• 스포일러 조기 종료 시 금지 키워드 0건 노출 검증 (Pass)<br>• 로컬 실시간 서버([http://localhost:3000/](http://localhost:3000/)) 구동 및 브라우저 확인 완료 |
+| **PHASE 6. 독서 기록 및 2종 내보내기 구현** | **완료** | • 최종 완주 체크포인트 1종 선택형 성찰 질문 폼 ([ReadingRecordView.jsx](file:///C:/antigravity/TheStranger/src/components/reading-record/ReadingRecordView.jsx))<br>• 형식 없는 자유 감상 메모(Free Notes) 기능<br>• **TXT 파일 즉시 다운로드 엔진** (`exportToTxt`)<br>• **HTML5 캔버스 기반 1200x1600 고해상도 PNG 카드 내보내기** (`exportToImageCard`)<br>• 브라우저 로컬 상태 관리 및 개인정보 보호 안내 배치 |
+| **PHASE 7. 콘텐츠 전수 연동 및 E2E 테스트** | **완료** | • 42개 검증 항목 자동화 E2E 플레이스루 테스트 ([testPlaythrough.js](file:///C:/antigravity/TheStranger/scripts/testPlaythrough.js)) 통과 (Pass)<br>• 로컬 실시간 서버([http://localhost:3000/](http://localhost:3000/)) 구동 및 브라우저 확인 완료 |
 | **PHASE 8. 배포 및 사용자 가이드 작성** | **진행 예정** | • GitHub 원격 저장소 푸시 및 연결<br>• Vercel 대시보드 프로젝트 연동 및 환경변수 등록<br>• 비개발자를 위한 콘텐츠/이미지 수정 가이드(`CONTENT_CUSTOMIZATION_GUIDE.md`) 작성 |
 
 ---
@@ -28,7 +28,7 @@
 
 ### 2-1. 이미 100% 구현 및 검증 완료된 기능
 - [x] **비주얼 노벨 뷰어 & 스크립트 엔진**: 5개 장면(장례식, 마리, 해변, 법정, 마지막 선택) 전 장면 대사 및 선택지 분기 완전 구동
-- [x] **2단계 스포일러 방지 게이트**:
+- [~] ~~**2단계 스포일러 방지 게이트**~~ (삭제됨):
   - Scene 03(해변): 아랍인 살해 **직전** 멈추기 선택 시 사건 결과 완전 차단 및 중간 독서 기록으로 이동
   - Scene 05(법정): 사형 선고 낭독 **직전** 멈추기 선택 시 사형/결말 암시 완전 차단 및 중간 독서 기록으로 이동
 - [x] **AI 배우 대화 인터페이스**: 뫼르소 역 배우 민우와의 1:1 대화 모달, 오프닝 질문, 턴 수(최대 5회) 제한 및 안내
@@ -50,7 +50,7 @@
 C:\antigravity\TheStranger\
 ├── api/
 │   ├── config/
-│   │   ├── aiConfig.js           # Gemini API 최신 모델(gemini-2.5-flash), 지원 화이트리스트, 폴백 설정
+│   │   ├── aiConfig.js           # Gemini 기본 모델(gemini-3.5-flash), 지원 화이트리스트, 폴백(gemini-2.5-flash), thinkingLevel/토큰 설정
 │   │   └── rateLimitConfig.js    # 장면당 5턴, 세션 25턴, 토큰/글자수/빈도 제한 설정
 │   ├── utils/
 │   │   └── sessionStore.js       # Upstash Redis REST 연동 및 로컬 인메모리 세션 스토어
@@ -71,7 +71,7 @@ C:\antigravity\TheStranger\
 │   │   │   ├── TitleScreen.jsx     # 오프닝 명문장 타이틀 화면
 │   │   │   ├── IntroScreen.jsx     # 관찰자 현장 브리핑 화면
 │   │   │   ├── Header.jsx          # 슬레이트 상단 헤더 및 상태 인디케이터
-│   │   │   ├── ProgressIndicator.jsx # 5개 장면 진행 바 및 스포일러 주의 뱃지
+│   │   │   ├── ProgressIndicator.jsx # 5개 장면 진행 바
 │   │   │   ├── ClapperTransition.jsx # 슬레이트 "CUT! OK!" 화면 전환 연출
 │   │   │   └── ImageWithFallback.jsx # 이미지 404 결함 방지 대체 플레이스홀더
 │   │   ├── visual-novel/
@@ -86,8 +86,6 @@ C:\antigravity\TheStranger\
 │   │   ├── reading-record/
 │   │   │   ├── ReadingRecordView.jsx # 선택형 성찰 질문 및 자유 메모 폼
 │   │   │   └── ExportActions.jsx   # TXT / 캔버스 PNG 카드 다운로드 액션 바
-│   │   └── spoiler/
-│   │       └── SpoilerGateModal.jsx # 해변/법정 스포일러 방지 안내 모달
 │   ├── data/
 │   │   ├── scenes/                 # scene01.json ~ scene05.json (전 장면 스크립트)
 │   │   ├── readingQuestions.json   # 3종 체크포인트 질문 스키마
@@ -129,8 +127,8 @@ C:\antigravity\TheStranger\
 | 작업 | 실행 명령어 | 설명 |
 | :--- | :--- | :--- |
 | **로컬 개발 서버 실행** | `npm run dev` | [http://localhost:3000/](http://localhost:3000/)에서 실시간 테스트 |
-| **콘텐츠 무결성 전수 검증** | `npm run validate:content` | JSON 스키마, 물리 이미지 실존, 스포일러 금지어 검증 |
-| **E2E 자동화 테스트** | `npm run test:playthrough` | 42개 항목 전 장면 완주/조기종료 시뮬레이션 |
+| **콘텐츠 무결성 전수 검증** | `npm run validate:content` | JSON 스키마, 물리 이미지 실존 검증 |
+| **E2E 자동화 테스트** | `npm run test:playthrough` | 전 장면 완주 시뮬레이션 |
 | **프로덕션 빌드** | `npm run build` | Vite 프로덕션 번들링 (`dist/` 생성) |
 | **플레이스홀더 에셋 복원** | `npm run generate:assets` | 기본 배경/인물 PNG/JPG 재생성 |
 
@@ -167,3 +165,59 @@ C:\antigravity\TheStranger\
      git push -u origin master
      ```
    - Vercel 대시보드에 연결하여 글로벌 배포 및 웹 링크 확인
+
+---
+
+## 8. 세션 변경 기록 (배우 AI 성능 개선 — 2026-11-07, 미커밋)
+
+> 이전 세션에서 예기치 않게 종료되어 기록되지 않았던 변경과, 이후 세션에서 진행한 변경을 함께 정리합니다.
+> **아래 항목은 아직 Git에 커밋되지 않았습니다.** 커밋 전 검토가 필요합니다.
+
+### 8-1. 모델 변경 (기획 결정 변경 — 확인 필요)
+- 기존 결정: 기본 `gemini-2.5-flash`, 폴백 `gemini-1.5-flash` (PROJECT_PLAN §4, README 기준)
+- 변경: 기본 `gemini-3.5-flash`, 폴백 `gemini-2.5-flash`
+- 사유: `gemini-2.5-flash`가 새 사용자에게 제공되지 않아 404 발생, `gemini-1.5-flash`는 모델 목록에 없음
+- 적용 위치: `api/config/aiConfig.js`, `.env`의 `GEMINI_MODEL_NAME`, `.env.example`
+- **PROJECT_PLAN.md, README.md의 모델 설명은 아직 갱신되지 않았습니다.**
+
+### 8-2. 추론(thinking) 설정 및 응답 실패 처리
+- `generationConfig.thinkingConfig.thinkingLevel = 'low'` 추가 (`aiConfig.js`의 `thinkingLevel`)
+- 원인: 추론 토큰이 `maxOutputTokens`를 먼저 소진해 응답이 잘림 (`finishReason: MAX_TOKENS`)
+- 빈 응답 또는 폴백 실패 시 예외를 던져 폴백 문구로 처리하도록 변경 (이전에는 빈 응답이 200으로 반환됨)
+- 미해결: 프롬프트 강화 후 `MAX_TOKENS`가 다시 발생함. `thinkingLevel` minimal 적용 또는 `maxOutputTokens` 상향을 검토해야 함
+
+### 8-3. 배우 응답 규칙 (`api/chat.js` 시스템 프롬프트, `actorPrompt.json` coreRules)
+- 고정 답변 틀("리액션 → 연기 고민 → 질문")과 공식 문장 제거
+- 답변 분량: 정확히 2문장, 최대 150자 (이전 기획의 "3~4문장"에서 변경)
+- 절대 규칙 A: 원작/장면 정보에 없는 사실, 사건, 대사, 행동 지어내기 금지
+- 절대 규칙 B: 분량 초과 금지
+- 학생의 생각 방향을 유도하거나 정답을 제시하지 않도록 명시
+- 학생 표현 인용 후 반응, 질문 형식은 매번 다르게 하도록 지시
+- `probingAngles`는 영감용 참고 정보로만 쓰고 문장을 그대로 옮기지 않도록 지시
+- 현재 학생 발화 번호(`currentSceneTurns + 1`)를 넣어 대화 흐름이 진행되도록 함
+
+### 8-4. 폴백 응답
+- `api/chat.js` 폴백 2곳, `src/services/geminiClient.js` 로컬 모의 응답 1곳
+- 항상 같은 질문을 쓰던 문제를 고쳐 발화 번호 또는 무작위로 질문을 고르도록 변경
+- 폴백도 2문장 구조로 축소
+
+### 8-5. 기타
+- `.gitignore`에 `.vercel` 추가
+
+### 8-6. 검증 결과 및 미해결 사항
+| 항목 | 상태 |
+| :--- | :--- |
+| scene03 5턴 실제 Gemini 응답 | 통과 (잘림 없음, 학생 표현 인용) — 프롬프트 강화 이전 기준 |
+| scene05 5턴 실제 Gemini 응답 (강화 이전) | 응답 길이 초과(약 200~300자), 일부 원작에 없는 디테일 발생 |
+| scene05 5턴 실제 Gemini 응답 (강화 이후) | **미완료** — API 할당량 초과(429)로 실패, `MAX_TOKENS` 재발 |
+| 문서/기획서 모델 설명 갱신 | 미완료 |
+| 임시 진단 로그(`[Gemini Diag]`) 제거 | 미완료 (검증 후 제거 예정) |
+| Upstash Redis 실서버 연결 확인 | 미완료 (로컬은 인메모리로 동작) |
+
+### 8-7. 다음 세션 시작 지점
+1. 할당량 회복 후 scene03, scene05 재테스트 (테스트 스크립트: `%TEMP%\opencode\actor_eval.mjs`, 실행: `node --env-file=.env <path> scene03`)
+2. `MAX_TOKENS` 재발 시 `thinkingLevel: 'minimal'` 또는 `maxOutputTokens` 상향 중 선택
+3. 검증 완료 후 `[Gemini Diag]` 로그 제거
+4. PROJECT_PLAN.md §3-4, §4, README 모델/분량 설명 갱신
+5. 변경 사항 커밋 (사용자 승인 후)
+6. PHASE 8 Task 1(콘텐츠 가이드) 진행
