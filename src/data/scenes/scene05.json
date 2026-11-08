@@ -28,7 +28,7 @@
       "text": "나는 항소가 받아들여지기를 바랐다. 하지만 아무리 생각해도 결과를 알 수 없었다. 희망을 품으려 할수록 오히려 그 가능성에 매달리게 되었다.",
       "character": {
         "id": "actor",
-        "image": "/images/characters/meursault-prisoner.png",
+        "image": "/images/characters/meursault-thinking-prisoner.png",
         "position": "right"
       },
       "next": "node_04"
