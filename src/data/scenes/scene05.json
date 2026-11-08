@@ -208,7 +208,7 @@
       "text": "사람들은 누구나 언젠가는 죽는다. 내가 내일 죽든, 더 오랜 시간이 지난 뒤에 죽든 결국 달라지는 것은 없었다.",
       "character": {
         "id": "actor",
-        "image": "/images/characters/meursault-prisoner.png",
+        "image": "/images/characters/meursault-thinking-prisoner.png",
         "position": "right"
       },
       "next": "node_19"
@@ -236,7 +236,7 @@
       "text": "마지막 날에는 많은 사람들이 나를 보러 왔으면 좋겠다. 그리고 그들이 나를 미워하는 목소리로 맞아 주었으면 좋겠다.",
       "character": {
         "id": "actor",
-        "image": "/images/characters/meursault-prisoner.png",
+        "image": "/images/characters/meursault-thinking-prisoner.png",
         "position": "right"
       },
       "next": "node_22"

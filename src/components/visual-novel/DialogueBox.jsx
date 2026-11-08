@@ -50,6 +50,24 @@ export default function DialogueBox({
     }
   };
 
+  // Enter 키: 클릭과 같은 동작 (타이핑 중이면 즉시 완료, 완료 상태면 다음으로)
+  // 대사 로그 모달이 열려 있거나 입력창(input/textarea)에 포커스가 있을 때는 무시
+  const handleBoxClickRef = useRef(handleBoxClick);
+  handleBoxClickRef.current = handleBoxClick;
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key !== 'Enter' || e.repeat) return;
+      if (showHistory) return;
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
+      e.preventDefault();
+      handleBoxClickRef.current();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showHistory]);
+
   const isNarration = !speaker || speaker.trim() === '';
 
   return (
@@ -101,7 +119,7 @@ export default function DialogueBox({
           <div className="flex justify-end items-center mt-2">
             {!isTyping && (
               <div className="flex items-center gap-1 text-[11px] font-mono text-cinema-gold animate-bounce">
-                <span>클릭하여 계속</span>
+                <span>클릭 또는 Enter로 계속</span>
                 <ChevronDown className="w-3.5 h-3.5" />
               </div>
             )}

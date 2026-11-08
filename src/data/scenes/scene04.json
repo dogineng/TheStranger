@@ -133,7 +133,7 @@
       "id": "node_10",
       "type": "dialogue",
       "speaker": "검사",
-      "text": "존경하는 배심원 여러분! 그의 영혼은 텅 비어있습니다. 지금까지 감정적 동요나 후회는 한 조각도 발견할 수 없었죠. 이 잔혹도에게는 가장 무거운 처벌이 내려져야 할 것입니다.",
+      "text": "존경하는 배심원 여러분! 그의 영혼은 텅 비어있습니다. 지금까지 감정적 동요나 후회는 한 조각도 발견할 수 없었죠. 이 냉혈한에게는 가장 무거운 처벌이 내려져야 할 것입니다.",
       "character": {
         "id": "prosecutor",
         "image": "/images/characters/prosecutor.png",
@@ -176,7 +176,7 @@
       "text": "네...! 그게... 저는 결코 아랍인을 죽일 의도는 없었습니다!",
       "character": {
         "id": "actor",
-        "image": "/images/characters/actor-meursault.png",
+        "image": "/images/characters/meursault-court.png",
         "position": "right"
       },
       "next": "node_15"
@@ -200,7 +200,7 @@
       "text": "그러니까 그건... 태양 때문이었습니다.",
       "character": {
         "id": "actor",
-        "image": "/images/characters/actor-meursault.png",
+        "image": "/images/characters/meursault-court.png",
         "position": "right"
       },
       "next": "node_17"
