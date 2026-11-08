@@ -24,7 +24,7 @@
 | PHASE 5. AI 배우 대화 서버 연동 | 구현 완료, 실호출 검증 미완료 | api/chat.js 프록시, 세션 스토어, 대화 모달, 5턴 제한. 현재 Gemini 키가 403이라 실호출 검증 불가 |
 | PHASE 6. 독서 기록/내보내기 | 구현 완료 | 선택형 질문, 자유 메모, TXT, 캔버스 PNG (잘림 수정 완료) |
 | PHASE 7. 콘텐츠/E2E 테스트 | 완료 (자동 테스트 기준) | validate:content, test:playthrough 통과 |
-| PHASE 8. 배포/가이드 | 부분 완료 | 콘텐츠 가이드 작성 완료. GitHub 푸시, Vercel 배포 미완료 |
+| PHASE 8. 배포/가이드 | 부분 완료 | 콘텐츠 가이드 작성 완료. GitHub 저장소(Private) 생성 및 푸시 완료. Vercel 배포 완료 (https://the-stranger-cja5.vercel.app). GEMINI_API_KEY 미검증 상태 |
 
 ---
 
@@ -52,8 +52,9 @@
 - [~] 429/503 재시도(2초 후 1회): 구현됨. 효과 미확인 (무료 한도 리셋 약 27초보다 짧음)
 
 ### 3-3. 미구현 / 미완료
-- [ ] GitHub 원격 저장소 연결 및 master 푸시 (원격 URL 미제공)
-- [ ] Vercel 배포 및 환경변수 등록
+- [x] GitHub 원격 저장소 연결 및 master 푸시: https://github.com/dogineng/TheStranger (Private)
+- [x] Vercel 배포: https://the-stranger-cja5.vercel.app (루트 200, /api/chat GET 405 확인)
+- [ ] Vercel 환경변수 등록 확인 (GEMINI_API_KEY, GEMINI_MODEL_NAME). 배포 설정이 실제 적용됐는지 미확인
 - [ ] 유효한 Gemini API 키 (현재 키는 403 PERMISSION_DENIED: 이 프로젝트는 무료 티어 사용 불가. 결제 연결 필요: https://aistudio.google.com/billing)
 - [ ] Upstash Redis 실서버 연결 확인: .env 값이 플레이스홀더라 실제 URL/토큰 입력 필요 (로컬은 인메모리로 동작)
 - [~] gemini-3.6-flash 모델명 로그 원인 확인: 소스/빌드/.vercel에 해당 문자열 없음. 재현 로그 필요
@@ -205,10 +206,11 @@
 4. 장면 3, 5 실호출 테스트: 응답 길이, 잘림, 추론 문장 노출, 대화 한도 5회, 오류 처리
 5. 429 재시도 대기 조정 여부 결정
 
-### 11-2. 배포 준비
-1. GitHub 원격 저장소 URL 확보 (사용자 제공)
-2. git remote add origin 주소, git push -u origin master (사용자 승인 후)
-3. Vercel 프로젝트 연결, 환경변수 등록, 배포 후 /api/chat 동작 확인
+### 11-2. 배포 준비 (세션 후속: 저장소 생성과 Vercel 배포 완료)
+1. GitHub 저장소: https://github.com/dogineng/TheStranger (Private), master 푸시 완료
+2. Vercel 배포: https://the-stranger-cja5.vercel.app
+3. 남은 작업: Vercel 환경변수(GEMINI_API_KEY, GEMINI_MODEL_NAME) 등록 확인, 배포 후 배우 대화 실호출 확인 (키 확보 후)
+4. Upstash는 공개 시연 범위에서 생략 (사용량 제한이 요청 간 공유되지 않는 한계 인지)
 
 ### 11-3. 문서 정리 (세션 후속 완료)
 1. PROJECT_PLAN.md 3절 모델/분량 문구 확인: 완료 (3-4절 "민우" 표기 정정)
