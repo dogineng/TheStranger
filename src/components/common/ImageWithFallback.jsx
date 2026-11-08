@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ImageOff, Film, User } from 'lucide-react';
 
 export default function ImageWithFallback({
@@ -10,6 +10,11 @@ export default function ImageWithFallback({
   style = {}
 }) {
   const [error, setError] = useState(false);
+
+  // src가 바뀌면 이전 이미지의 실패 상태를 초기화 (한 번 실패 후 다음 이미지가 플레이스홀더로 남는 문제 방지)
+  useEffect(() => {
+    setError(false);
+  }, [src]);
 
   if (!src || error) {
     if (type === 'character') {

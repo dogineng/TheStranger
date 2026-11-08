@@ -19,6 +19,7 @@ export default function CharacterLayer({ character, speaker }) {
     >
       <div className={`relative transition-all duration-300 ${isSpeaking ? 'scale-100 brightness-105' : 'scale-[0.98] brightness-90'}`}>
         <ImageWithFallback
+          key={character.image}
           src={character.image}
           alt={character.id || '인물'}
           title={character.id}

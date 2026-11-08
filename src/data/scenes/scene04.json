@@ -83,6 +83,38 @@
       "speaker": "",
       "text": "검사는 이러한 사실을 하나씩 연결한다. 뫼르소가 어머니의 죽음에도 슬퍼하지 않았고, 다른 사람의 죽음에도 죄책감을 느끼지 않는 사람인 것처럼 설명한다. 장례식에서 보인 태도는 살인 사건을 판단하는 데 중요한 근거처럼 다뤄진다.",
       "character": null,
+      "next": "node_08_choice"
+    },
+    {
+      "id": "node_08_choice",
+      "type": "choice",
+      "speaker": "관찰자 (학생)",
+      "text": "검사가 장례식의 태도로 뫼르소를 몰아세우는 순간을 보며...",
+      "choices": [
+        {
+          "text": "사건이 아닌 태도를 심판하려는 검사의 논리에 주목한다.",
+          "nextNodeId": "node_08_choice_a"
+        },
+        {
+          "text": "말없이 법정을 바라보는 뫼르소의 침묵에 주목한다.",
+          "nextNodeId": "node_08_choice_b"
+        }
+      ]
+    },
+    {
+      "id": "node_08_choice_a",
+      "type": "narration",
+      "speaker": "",
+      "text": "법정의 시선이 살인 사건에서 한 사람의 감정으로 옮겨 간다. 방청석의 웅성거림이 잦아든다.",
+      "character": null,
+      "next": "node_09"
+    },
+    {
+      "id": "node_08_choice_b",
+      "type": "narration",
+      "speaker": "",
+      "text": "뫼르소는 변명 없이 앞을 바라본다. 그의 침묵은 법정의 긴장 속에서 더 깊게 남는다.",
+      "character": null,
       "next": "node_09"
     },
     {

@@ -99,6 +99,38 @@
         "image": "/images/characters/actor-meursault.png",
         "position": "right"
       },
+      "next": "node_09_choice"
+    },
+    {
+      "id": "node_09_choice",
+      "type": "choice",
+      "speaker": "관찰자 (학생)",
+      "text": "뫼르소가 관을 열지 않겠다고 답한 순간을 보며...",
+      "choices": [
+        {
+          "text": "어머니를 마지막으로 보지 않겠다는 거절의 무게에 주목한다.",
+          "nextNodeId": "node_09_choice_a"
+        },
+        {
+          "text": "담담하게 대답하는 뫼르소의 무표정한 태도에 주목한다.",
+          "nextNodeId": "node_09_choice_b"
+        }
+      ]
+    },
+    {
+      "id": "node_09_choice_a",
+      "type": "narration",
+      "speaker": "",
+      "text": "직원은 잠시 말을 잃고 뫼르소를 바라본다. 방 안에는 짧은 침묵이 흐른다.",
+      "character": null,
+      "next": "node_10"
+    },
+    {
+      "id": "node_09_choice_b",
+      "type": "narration",
+      "speaker": "",
+      "text": "직원은 그의 표정에서 아무 감정도 읽지 못한 듯 고개를 갸웃한다. 뫼르소는 그 시선을 조용히 받아들인다.",
+      "character": null,
       "next": "node_10"
     },
     {
