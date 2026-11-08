@@ -119,6 +119,10 @@
       "speaker": "",
       "text": "뜨거운 열기가 온몸을 짓누르고, 뫼르소의 시선은 점점 흐려진다. 모든 것이 느리게 흘러가는 듯하다.",
       "character": null,
+      "prop": {
+        "image": "/images/props/gun.png",
+        "alt": "권총"
+      },
       "next": "node_09"
     },
     {
@@ -127,6 +131,10 @@
       "speaker": "",
       "text": "번쩍이는 빛이 눈을 찌르고, 뫼르소의 손끝은 권총의 무게를 더 무겁게 느낀다. 짧은 순간 세상이 하얗게 비워진다.",
       "character": null,
+      "prop": {
+        "image": "/images/props/gun.png",
+        "alt": "권총"
+      },
       "next": "node_09"
     },
     {
