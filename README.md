@@ -13,7 +13,7 @@
    - 지난 대사를 언제든 다시 확인할 수 있는 **대사 로그(Backlog)** 지원
    - 장면 종료 시 영화 촬영 슬레이트 **"CUT! OK!"** 전환 연출
 2. **AI 배우와의 1:1 대화 인터페이스**
-   - 장면 촬영 종료 후 뫼르소 역의 20대 신인 배우 '민우'가 먼저 연기 고민을 제시
+   - 장면 촬영 종료 후 뫼르소 역 배우가 먼저 연기 고민을 제시
    - 학생의 답변을 바탕으로 생각을 확장시키는 맞춤형 소크라테스식 대화
    - **사용량 통제**: 장면당 최대 5턴, 세션당 25턴 제한, 1분 5회 Rate limit, 300자 입력 제한
 4. **자율적 독서 감상 기록 및 2종 내보내기**
@@ -47,12 +47,12 @@ C:\antigravity\TheStranger\
 │   └── chat.js                   # Vercel Serverless Function (Gemini 프록시)
 ├── public/
 │   └── images/                   # 무코드 교체 가능한 정적 에셋 폴더
-│       ├── backgrounds/          # 장면 배경 (funeral.jpg, beach.jpg, courtroom.jpg)
-│       ├── characters/           # 인물 투명 PNG (actor-*.png, marie.png 등)
+│       ├── backgrounds/          # 장면 배경 PNG (funeral.png, marie-road.png, beach.png, courtroom.png, prison.png)
+│       ├── characters/           # 인물 투명 PNG (actor-meursault.png, marie.png 등)
 │       └── transitions/          # 슬레이트 연출 에셋 (clapperboard.png)
 ├── scripts/
 │   ├── validateContent.js        # 데이터 무결성 전수 검증 CLI (npm run validate:content)
-│   ├── testPlaythrough.js        # 42개 항목 E2E 자동화 테스트 (npm run test:playthrough)
+│   ├── testPlaythrough.js        # E2E 자동화 테스트 (npm run test:playthrough)
 │   └── generatePlaceholderAssets.js # 기본 시네마틱 이미지 생성기 (npm run generate:assets)
 ├── src/
 │   ├── components/
@@ -107,9 +107,9 @@ npm run dev
   ```bash
   npm run validate:content
   ```
-  *(JSON 문법, 노드 ID 중복, 선택지 Dangling reference, 21개 물리 이미지 파일 존재 여부)*
+  *(JSON 문법, 노드 ID 중복, 선택지 Dangling reference, 이미지 파일 존재 여부)*
 
-- **E2E 전 장면 플레이스루 자동화 시뮬레이션 (42개 항목)**:
+- **E2E 전 장면 플레이스루 자동화 시뮬레이션**:
   ```bash
   npm run test:playthrough
   ```
@@ -119,10 +119,16 @@ npm run dev
   npm run build
   ```
 
-- **기본 이미지 에셋 재성기 (필요 시)**:
+- **기본 이미지 에셋 재생성 (필요 시, 기존 파일 덮어쓰기 주의)**:
   ```bash
   npm run generate:assets
   ```
+
+---
+
+## 🎨 콘텐츠 및 이미지 수정
+
+장면 대사, 선택지, 이미지 교체 방법은 [CONTENT_CUSTOMIZATION_GUIDE.md](CONTENT_CUSTOMIZATION_GUIDE.md)를 참고하세요.
 
 ---
 

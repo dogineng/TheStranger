@@ -14,7 +14,7 @@ export const RATE_LIMIT_CONFIG = {
   maxInputChars: 300,         // 입력 글자 수 최대 300자
   minInputChars: 2,           // 최소 2자 이상
   estimatedInputTokenMax: 200,// 입력 예상 토큰 한도
-  maxOutputTokens: 400,       // Gemini 출력 토큰 상한 (2~3문장 분량)
+  // Gemini 출력 토큰 상한은 api/config/aiConfig.js(maxOutputTokens)에서 관리
 
   // 에러 응답 코드
   errorCodes: {
