@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import ImageWithFallback from '../common/ImageWithFallback.jsx';
 import CharacterLayer from './CharacterLayer.jsx';
+import PropLayer from './PropLayer.jsx';
 import DialogueBox from './DialogueBox.jsx';
 import ChoiceSelector from './ChoiceSelector.jsx';
 import ClapperTransition from '../common/ClapperTransition.jsx';
@@ -115,6 +116,9 @@ export default function SceneViewer({ sceneData, onSceneEnd }) {
         character={currentNode.character}
         speaker={currentNode.speaker}
       />
+
+      {/* 3-1. 소품 레이어 (노드에 prop이 있을 때만 중앙 표시) */}
+      <PropLayer key={currentNode.id} prop={currentNode.prop} />
 
       {/* 4. 선택지 오버레이 (노드 타입이 choice일 때) */}
       {currentNode.type === 'choice' && (

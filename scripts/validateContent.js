@@ -162,6 +162,11 @@ function validateScene(sceneData, filePath) {
     nodeIds.add(node.id);
     nodeMap.set(node.id, { node, index: idx });
 
+    // 소품(prop) 이미지 경로 검사 (선택 필드)
+    if (node.prop && node.prop.image) {
+      validateImagePath(node.prop.image, fileName, node.id);
+    }
+
     // 노드 타입별 필수 속성 검증
     switch (node.type) {
       case 'narration':
