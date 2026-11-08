@@ -43,38 +43,6 @@
       "speaker": "",
       "text": "잠시 뒤 몸싸움이 벌어진다. 레몽은 아랍인이 휘두른 칼에 베이고, 뫼르소와 마송은 그를 별장으로 데려간다. 레몽과 뫼르소는 별장 쪽으로 돌아온다.",
       "character": null,
-      "next": "node_05_choice"
-    },
-    {
-      "id": "node_05_choice",
-      "type": "choice",
-      "speaker": "관찰자 (학생)",
-      "text": "뫼르소가 권총을 쥔 채 서 있는 순간을 보며...",
-      "choices": [
-        {
-          "text": "이마를 찌르는 태양과 땀, 흐릿해지는 시야에 주목한다.",
-          "nextNodeId": "node_05_choice_a"
-        },
-        {
-          "text": "칼날에 반사된 빛이 번쩍이는 찰나의 순간에 주목한다.",
-          "nextNodeId": "node_05_choice_b"
-        }
-      ]
-    },
-    {
-      "id": "node_05_choice_a",
-      "type": "narration",
-      "speaker": "",
-      "text": "뜨거운 열기가 온몸을 짓누르고, 뫼르소의 시선은 점점 흐려진다. 모든 것이 느리게 흘러가는 듯하다.",
-      "character": null,
-      "next": "node_06"
-    },
-    {
-      "id": "node_05_choice_b",
-      "type": "narration",
-      "speaker": "",
-      "text": "번쩍이는 빛이 눈을 찌르고, 뫼르소의 손끝은 권총의 무게를 더 무겁게 느낀다. 짧은 순간 세상이 하얗게 비워진다.",
-      "character": null,
       "next": "node_06"
     },
     {
@@ -123,6 +91,38 @@
         "image": "/images/characters/arab-man.png",
         "position": "left"
       },
+      "next": "node_08_choice"
+    },
+    {
+      "id": "node_08_choice",
+      "type": "choice",
+      "speaker": "관찰자 (학생)",
+      "text": "칼을 뽑은 아랍인과 마주선 뫼르소의 순간을 보며...",
+      "choices": [
+        {
+          "text": "이마를 찌르는 태양과 땀, 흐릿해지는 시야에 주목한다.",
+          "nextNodeId": "node_08_choice_a"
+        },
+        {
+          "text": "칼날에 반사된 빛이 번쩍이는 찰나의 순간에 주목한다.",
+          "nextNodeId": "node_08_choice_b"
+        }
+      ]
+    },
+    {
+      "id": "node_08_choice_a",
+      "type": "narration",
+      "speaker": "",
+      "text": "뜨거운 열기가 온몸을 짓누르고, 뫼르소의 시선은 점점 흐려진다. 모든 것이 느리게 흘러가는 듯하다.",
+      "character": null,
+      "next": "node_09"
+    },
+    {
+      "id": "node_08_choice_b",
+      "type": "narration",
+      "speaker": "",
+      "text": "번쩍이는 빛이 눈을 찌르고, 뫼르소의 손끝은 권총의 무게를 더 무겁게 느낀다. 짧은 순간 세상이 하얗게 비워진다.",
+      "character": null,
       "next": "node_09"
     },
     {
