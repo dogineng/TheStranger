@@ -55,8 +55,8 @@
 - [ ] GitHub 원격 저장소 연결 및 master 푸시 (원격 URL 미제공)
 - [ ] Vercel 배포 및 환경변수 등록
 - [ ] 유효한 Gemini API 키 (현재 키는 403 PERMISSION_DENIED: 이 프로젝트는 무료 티어 사용 불가. 결제 연결 필요: https://aistudio.google.com/billing)
-- [ ] Upstash Redis 실서버 연결 확인 (로컬은 인메모리로 동작, 로그에 연결 실패 경고 다수)
-- [ ] gemini-3.6-flash 모델명 로그 원인 확인 (설정은 gemini-3.5-flash)
+- [ ] Upstash Redis 실서버 연결 확인: .env 값이 플레이스홀더라 실제 URL/토큰 입력 필요 (로컬은 인메모리로 동작)
+- [~] gemini-3.6-flash 모델명 로그 원인 확인: 소스/빌드/.vercel에 해당 문자열 없음. 재현 로그 필요
 - [ ] PROJECT_PLAN.md 3절의 모델/분량 문구 확인 (4절과 README는 갱신 완료)
 
 ---
@@ -180,8 +180,8 @@
 | 실호출 응답 품질/분량 최종 확인 | 미확인 | 키 해결 후 장면 3, 5 재테스트 |
 | 대화 한도(5회), 오류 처리 실검증 | 미확인 | 키 해결 후 진행 |
 | 429 재시도 효과 | 미확인 | 대기 2초가 리셋(약 27초)보다 짧음. 대기 조정 검토 |
-| gemini-3.6-flash 로그 | 원인 미확인 | 설정은 gemini-3.5-flash |
-| Upstash Redis 실서버 | 미확인 | 로컬은 인메모리로 동작 |
+| gemini-3.6-flash 로그 | 원인 미확인 (세션 후속 조사) | 소스, dist, .vercel 전체 검색에서 해당 문자열 없음. 현재 코드 경로에서 생성되지 않음. 재현 시 로그 원문 필요 |
+| Upstash Redis 실서버 | 미설정 (세션 후속 확인) | .env의 UPSTASH_REDIS_REST_URL이 플레이스홀더 값(your-upstash-redis-url.upstash.io)이라 실제 연결 불가. 로컬은 인메모리로 동작 |
 | 플레이스루 항목 수 | 정리됨 | 현재 28/28 통과. 이전 문서의 42개 표기는 오래된 값 |
 | PROJECT_PLAN.md 3절 모델/분량 문구 | 해결 (세션 후속) | 3-4절 예시 JSON의 "민우" 표기를 "뫼르소 역 배우"로 정정. 3절 모델/분량 문구 점검 완료 |
 | rateLimitConfig.js의 maxOutputTokens 400 | 해결 (세션 후속) | 참조 없는 죽은 설정이라 삭제. 출력 한도는 aiConfig.js(1024)에서만 관리 |
@@ -210,10 +210,10 @@
 2. git remote add origin 주소, git push -u origin master (사용자 승인 후)
 3. Vercel 프로젝트 연결, 환경변수 등록, 배포 후 /api/chat 동작 확인
 
-### 11-3. 문서 정리
-1. PROJECT_PLAN.md 3절 모델/분량 문구 확인
-2. 플레이스루 테스트 개수 기록 정리
-3. Upstash 연결 여부 기록
+### 11-3. 문서 정리 (세션 후속 완료)
+1. PROJECT_PLAN.md 3절 모델/분량 문구 확인: 완료 (3-4절 "민우" 표기 정정)
+2. 플레이스루 테스트 개수 기록 정리: 완료 (28/28)
+3. Upstash 연결 여부 기록: 완료 (플레이스홀더 값 확인, 실제 값 입력 필요)
 
 ---
 
