@@ -10,7 +10,7 @@ export default function PropLayer({ prop }) {
       <img
         src={prop.image}
         alt={prop.alt || '소품'}
-        className="w-[71%] max-w-[544px] h-auto object-contain drop-shadow-2xl animate-fade-in"
+        className="w-[71%] max-w-[544px] sm:w-[42%] sm:max-w-[320px] h-auto object-contain drop-shadow-2xl animate-fade-in"
         onError={(e) => {
           console.warn(`[Prop Load Warning] 소품 이미지 로드 실패: ${prop.image}`);
           e.currentTarget.style.display = 'none';
