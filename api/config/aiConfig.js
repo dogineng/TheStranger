@@ -9,13 +9,14 @@ export const AI_CONFIG = {
   // API 지원 모델 화이트리스트 (구글 Gemini API 호환성 목록, 2026-11-07 확인)
   supportedModels: [
     'gemini-3.5-flash',
+    'gemini-3.8-flash',
     'gemini-2.5-flash',
     'gemini-2.5-pro',
     'gemini-3-flash-preview'
   ],
 
   // API 404/미지원 오류 발생 시 안전 복구용 폴백 모델
-  fallbackModel: 'gemini-2.5-flash',
+  fallbackModel: 'gemini-3.8-flash',
 
   // 텍스트 생성 하이퍼파라미터
   parameters: {

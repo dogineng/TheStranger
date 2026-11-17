@@ -99,17 +99,20 @@ async function callGemini({ apiKey, model, body }) {
  * 기본 모델 2회 시도 -> 폴백 모델 1회 시도. 전체 최대 3회 호출.
  * 400/403 등 재시도해도 소용없는 오류는 즉시 중단합니다.
  */
-async function generateWithFallback({ apiKey, primaryModel, body }) {
-  const plan = [{ model: primaryModel, attempts: 2 }];
+async function generateWithFallback({ apiKey, primaryModel, body, fallbackBody }) {
+  const plan = [{ model: primaryModel, attempts: 2, body }];
   if (primaryModel !== AI_CONFIG.fallbackModel) {
-    plan.push({ model: AI_CONFIG.fallbackModel, attempts: 1 });
+    plan.push({ model: AI_CONFIG.fallbackModel, attempts: 1, body: fallbackBody });
   }
 
   let lastErr = null;
   for (const step of plan) {
+    if (step.model !== primaryModel) {
+      console.log(`[Gemini Fallback] 기본 모델(${primaryModel}) 실패, 폴백 모델(${step.model})로 전환합니다.`);
+    }
     for (let i = 0; i < step.attempts; i++) {
       try {
-        return await callGemini({ apiKey, model: step.model, body });
+        return await callGemini({ apiKey, model: step.model, body: step.body });
       } catch (err) {
         lastErr = err;
         console.warn(`[Gemini Error] model=${step.model} status=${err.status} attempt=${i + 1}: ${err.message}`);
@@ -121,9 +124,8 @@ async function generateWithFallback({ apiKey, primaryModel, body }) {
         }
       }
     }
-    if (step.model !== primaryModel) break;
-    console.log(`[Gemini Fallback] 기본 모델 실패, 폴백 모델(${AI_CONFIG.fallbackModel})로 전환합니다.`);
   }
+  console.error(`[Gemini All Attempts Failed] 기본 모델(${primaryModel})과 폴백 모델(${AI_CONFIG.fallbackModel})이 모두 실패했습니다. 마지막 오류 status=${lastErr?.status}`);
   throw lastErr;
 }
 
@@ -299,11 +301,22 @@ B. 답변은 대체로 2문장 내외, 길어도 3문장 이내로 짧고 간결
         }
       };
 
+      // 폴백 모델(gemini-3.8-flash)은 thinkingLevel: minimal을 거부하므로 해당 설정을 제외
+      const fallbackBody = {
+        ...requestBody,
+        generationConfig: {
+          temperature: AI_CONFIG.parameters.temperature,
+          topP: AI_CONFIG.parameters.topP,
+          maxOutputTokens: AI_CONFIG.parameters.maxOutputTokens
+        }
+      };
+
       try {
         replyText = await generateWithFallback({
           apiKey,
           primaryModel: modelToUse,
-          body: requestBody
+          body: requestBody,
+          fallbackBody
         });
       } catch (callErr) {
         // 실패: 턴을 소모하지 않고, 클라이언트가 재시도할 수 있도록 503 + 전용 코드 반환
