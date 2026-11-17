@@ -45,13 +45,20 @@ export async function sendActorMessage({
       })
     });
 
-    const data = await response.json();
+    let data = {};
+    try {
+      data = await response.json();
+    } catch {
+      // JSON이 아닌 응답(예: 게이트웨이 오류 페이지)
+      data = {};
+    }
 
     if (!response.ok) {
       return {
         success: false,
-        error: data.error || 'API_ERROR',
-        message: data.message || '배우와의 대화 중 오류가 발생했습니다.',
+        error: data.error || (response.status === 503 ? 'ACTOR_UNAVAILABLE' : 'API_ERROR'),
+        message: data.message || '배우와 대화 중 문제가 발생했습니다.',
+        retryable: data.retryable ?? response.status >= 500,
         currentSceneTurns: data.currentSceneTurns,
         maxTurnsPerScene: data.maxTurnsPerScene
       };
@@ -66,9 +73,19 @@ export async function sendActorMessage({
       maxTotalTurns: data.maxTotalTurns
     };
   } catch (err) {
-    console.warn('[Gemini Client Warning] 서버리스 엔드포인트 직접 호출 불가 (로컬 Vite 프리뷰 환경):', err.message);
+    console.warn('[Gemini Client Warning] /api/chat 호출 실패:', err.message);
 
-    // 로컬 Vite 단독 개발 환경(서버리스 미기동 상태)에서의 정교한 심층 시뮬레이션 응답
+    // 실제 배포 환경에서는 가짜 대사를 보여주지 않고 재시도 안내만 표시
+    if (!import.meta.env.DEV) {
+      return {
+        success: false,
+        error: 'NETWORK_ERROR',
+        message: '네트워크 연결이 불안정해 배우에게 전달하지 못했어요. 잠시 후 다시 시도해 주세요.',
+        retryable: true
+      };
+    }
+
+    // 로컬 Vite 단독 개발 환경(서버리스 미기동 상태)에서의 심층 시뮬레이션 응답
     const sceneInfo = actorPromptData.sceneQuestions?.[sceneId] || {};
     const dilemmaSnippet = sceneInfo.actingDilemma || '인물의 동기를 단순히 선악의 잣대로 규정하기 어렵다는 고민이 계속 들었습니다.';
     const angles = sceneInfo.probingAngles || [];

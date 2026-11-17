@@ -32,18 +32,22 @@ export default function ActorChatModal({
     setTurnNotice('');
   }, [sceneId]);
 
+  // 실패한 마지막 전송 내용 (재시도용)
+  const [failedText, setFailedText] = useState(null);
+
   // 학생 메시지 전송 핸들러
-  const handleSendMessage = async (text) => {
-    // 1. 학생 메시지 즉시 렌더링
-    const newMessages = [...messages, { role: 'user', content: text }];
-    setMessages(newMessages);
+  const handleSendMessage = async (text, { isRetry = false } = {}) => {
+    // 1. 학생 메시지 렌더링 (재시도 시에는 이미 표시된 말풍선을 재사용)
+    const baseMessages = isRetry ? messages : [...messages, { role: 'user', content: text }];
+    if (!isRetry) setMessages(baseMessages);
+    setFailedText(null);
     setIsLoading(true);
 
     // 2. 서버리스 API 호출
     const result = await sendActorMessage({
       sceneId,
       userMessage: text,
-      chatHistory: newMessages,
+      chatHistory: baseMessages,
       previousSummaries
     });
 
@@ -53,23 +57,29 @@ export default function ActorChatModal({
       setMessages(prev => [...prev, { role: 'actor', content: result.reply }]);
       if (typeof result.currentSceneTurns === 'number') {
         setSceneTurns(result.currentSceneTurns);
-      } else {
-        setSceneTurns(prev => prev + 1);
       }
-    } else {
-      // 에러 또는 한도 초과
-      if (result.error === 'SCENE_TURN_LIMIT_REACHED' || result.error === 'SESSION_TOTAL_TURN_LIMIT_REACHED') {
-        setTurnNotice(result.message);
-      } else {
-        setMessages(prev => [
-          ...prev,
-          {
-            role: 'actor',
-            content: result.message || '배우가 잠시 생각에 잠겼습니다. 잠시 후 다시 말씀해 주세요.'
-          }
-        ]);
-      }
+      return;
     }
+
+    if (result.error === 'SCENE_TURN_LIMIT_REACHED' || result.error === 'SESSION_TOTAL_TURN_LIMIT_REACHED' || result.error === 'SCENE_LIMIT_REACHED') {
+      setTurnNotice(result.message);
+      if (typeof result.currentSceneTurns === 'number') setSceneTurns(result.currentSceneTurns);
+      return;
+    }
+
+    if (result.retryable) {
+      // 배우 응답 실패: 턴은 차감되지 않았으므로 같은 메시지로 재시도 가능
+      setFailedText(text);
+      setMessages(prev => [...prev, { role: 'system', content: result.message }]);
+      return;
+    }
+
+    // 그 외 입력 오류 등
+    setMessages(prev => [...prev, { role: 'system', content: result.message || '메시지를 전달하지 못했습니다.' }]);
+  };
+
+  const handleRetry = () => {
+    if (failedText) handleSendMessage(failedText, { isRetry: true });
   };
 
   // 대화 마무리 및 다음으로 이동
@@ -146,6 +156,8 @@ export default function ActorChatModal({
         isLoading={isLoading}
         isLimitReached={isLimitReached}
         turnNotice={turnNotice}
+        canRetry={!!failedText}
+        onRetry={handleRetry}
       />
     </div>
 

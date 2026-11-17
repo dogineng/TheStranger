@@ -33,6 +33,100 @@ function getActorPrompt() {
   return actorPromptData;
 }
 
+// Gemini 호출 1회당 최대 대기 시간. 전체 시도(최대 3회)도 Vercel 함수 제한 안에 들어오도록 설정
+const GEMINI_TIMEOUT_MS = 15000;
+// 같은 모델 재시도 전 대기 시간
+const SAME_MODEL_RETRY_DELAY_MS = 1500;
+// 같은 모델을 다시 시도하고, 이후 폴백 모델로 넘어갈 가치가 있는 상태 코드
+const FALLBACK_RETRYABLE = new Set([404, 429, 500, 503, 504, 'TIMEOUT', 'NETWORK', 'EMPTY']);
+
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+/**
+ * Gemini generateContent 1회 호출.
+ * 성공 시 답변 텍스트를 반환하고, 실패 시 status 속성이 붙은 Error를 던집니다.
+ */
+async function callGemini({ apiKey, model, body }) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+  let res;
+  try {
+    res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS)
+    });
+  } catch (netErr) {
+    const err = new Error(`Gemini 요청 실패: ${netErr.name}`);
+    err.status = netErr.name === 'TimeoutError' ? 'TIMEOUT' : 'NETWORK';
+    throw err;
+  }
+
+  if (!res.ok) {
+    let detail = '';
+    try {
+      const errData = await res.json();
+      detail = errData?.error?.message || '';
+    } catch {
+      // 본문이 JSON이 아니어도 상태 코드로 판단
+    }
+    const err = new Error(`Gemini HTTP ${res.status} ${detail}`.trim());
+    err.status = res.status;
+    throw err;
+  }
+
+  const data = await res.json();
+  const candidate = data.candidates?.[0];
+  // 추론(thought: true) 파트는 학생에게 보내지 않고 답변 텍스트만 이어 붙임
+  const text = (candidate?.content?.parts || [])
+    .filter(p => !p.thought && typeof p.text === 'string')
+    .map(p => p.text)
+    .join('')
+    .trim();
+
+  if (!text) {
+    const err = new Error(`Gemini 응답이 비어 있습니다 (finishReason: ${candidate?.finishReason || 'unknown'})`);
+    err.status = 'EMPTY';
+    throw err;
+  }
+  if (candidate?.finishReason === 'MAX_TOKENS') {
+    console.warn('[Gemini Warning] 출력 한도 도달로 응답이 잘렸을 수 있습니다.');
+  }
+  return text;
+}
+
+/**
+ * 기본 모델 2회 시도 -> 폴백 모델 1회 시도. 전체 최대 3회 호출.
+ * 400/403 등 재시도해도 소용없는 오류는 즉시 중단합니다.
+ */
+async function generateWithFallback({ apiKey, primaryModel, body }) {
+  const plan = [{ model: primaryModel, attempts: 2 }];
+  if (primaryModel !== AI_CONFIG.fallbackModel) {
+    plan.push({ model: AI_CONFIG.fallbackModel, attempts: 1 });
+  }
+
+  let lastErr = null;
+  for (const step of plan) {
+    for (let i = 0; i < step.attempts; i++) {
+      try {
+        return await callGemini({ apiKey, model: step.model, body });
+      } catch (err) {
+        lastErr = err;
+        console.warn(`[Gemini Error] model=${step.model} status=${err.status} attempt=${i + 1}: ${err.message}`);
+        if (!FALLBACK_RETRYABLE.has(err.status)) {
+          throw err; // 인증/요청 오류: 다른 모델로도 같은 결과이므로 중단
+        }
+        if (i + 1 < step.attempts) {
+          await sleep(SAME_MODEL_RETRY_DELAY_MS);
+        }
+      }
+    }
+    if (step.model !== primaryModel) break;
+    console.log(`[Gemini Fallback] 기본 모델 실패, 폴백 모델(${AI_CONFIG.fallbackModel})로 전환합니다.`);
+  }
+  throw lastErr;
+}
+
 export default async function handler(req, res) {
   // 1. HTTP 메서드 검증
   if (req.method !== 'POST') {
@@ -166,113 +260,61 @@ B. 답변은 대체로 2문장 내외, 길어도 3문장 이내로 짧고 간결
     let replyText = '';
 
     if (apiKey) {
-      try {
-        // 대화 히스토리 포맷 변환 (Gemini API 형식)
-        // 클라이언트는 방금 보낸 학생 메시지를 chatHistory 끝에 이미 포함하므로,
-        // 중복 전송을 막기 위해 마지막 항목이 현재 메시지와 같으면 제외합니다.
-        const safeHistory = Array.isArray(chatHistory)
-          ? chatHistory.filter(item => item && typeof item.content === 'string' && item.content.trim())
-          : [];
-        const lastItem = safeHistory[safeHistory.length - 1];
-        if (lastItem && lastItem.role === 'user' && lastItem.content.trim() === trimmedMessage) {
-          safeHistory.pop();
-        }
+      // 대화 히스토리 포맷 변환 (Gemini API 형식)
+      // 클라이언트는 방금 보낸 학생 메시지를 chatHistory 끝에 이미 포함하므로,
+      // 중복 전송을 막기 위해 마지막 항목이 현재 메시지와 같으면 제외합니다.
+      const safeHistory = Array.isArray(chatHistory)
+        ? chatHistory.filter(item => item && typeof item.content === 'string' && item.content.trim())
+        : [];
+      const lastItem = safeHistory[safeHistory.length - 1];
+      if (lastItem && lastItem.role === 'user' && lastItem.content.trim() === trimmedMessage) {
+        safeHistory.pop();
+      }
 
-        const contents = [];
-        // 최근 8개 메시지(약 4턴) 히스토리 포함
-        for (const item of safeHistory.slice(-8)) {
-          contents.push({
-            role: item.role === 'user' ? 'user' : 'model',
-            parts: [{ text: item.content }]
-          });
-        }
-
-        // 현재 학생의 메시지 추가
+      const contents = [];
+      // 최근 8개 메시지(약 4턴) 히스토리 포함
+      for (const item of safeHistory.slice(-8)) {
         contents.push({
-          role: 'user',
-          parts: [{ text: trimmedMessage }]
+          role: item.role === 'user' ? 'user' : 'model',
+          parts: [{ text: item.content }]
         });
+      }
+      // 현재 학생의 메시지 추가
+      contents.push({
+        role: 'user',
+        parts: [{ text: trimmedMessage }]
+      });
 
-        // Gemini REST API 호출
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelToUse}:generateContent?key=${apiKey}`;
-        const requestBody = JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: systemInstruction }]
-          },
-          contents,
-          generationConfig: {
-            temperature: AI_CONFIG.parameters.temperature,
-            topP: AI_CONFIG.parameters.topP,
-            maxOutputTokens: AI_CONFIG.parameters.maxOutputTokens,
-            // 추론(thinking) 토큰이 출력 상한을 먼저 소진해 응답이 잘리는 것을 막기 위해 낮춤
-            thinkingConfig: { thinkingLevel: AI_CONFIG.parameters.thinkingLevel }
-          }
-        });
-        const callGemini = () => fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+      const requestBody = {
+        systemInstruction: {
+          parts: [{ text: systemInstruction }]
+        },
+        contents,
+        generationConfig: {
+          temperature: AI_CONFIG.parameters.temperature,
+          topP: AI_CONFIG.parameters.topP,
+          maxOutputTokens: AI_CONFIG.parameters.maxOutputTokens,
+          // 추론(thinking) 토큰이 출력 상한을 먼저 소진해 응답이 잘리는 것을 막기 위해 낮춤
+          thinkingConfig: { thinkingLevel: AI_CONFIG.parameters.thinkingLevel }
+        }
+      };
+
+      try {
+        replyText = await generateWithFallback({
+          apiKey,
+          primaryModel: modelToUse,
           body: requestBody
         });
-
-        let geminiRes = await callGemini();
-        // 분당 요청 한도(429) 또는 일시 과부하(503)는 짧게 기다린 뒤 1회 재시도
-        if (geminiRes.status === 429 || geminiRes.status === 503) {
-          console.warn(`[Gemini Retry] 상태 ${geminiRes.status}. 2초 후 1회 재시도합니다.`);
-          await new Promise(r => setTimeout(r, 2000));
-          geminiRes = await callGemini();
-        }
-
-        if (!geminiRes.ok) {
-          const errData = await geminiRes.json();
-          console.warn(`[Gemini API Error] 상태 코드 ${geminiRes.status}:`, errData);
-
-          // 모델 404인 경우 폴백 모델로 1회 재시도
-          if (geminiRes.status === 404 && modelToUse !== AI_CONFIG.fallbackModel) {
-            console.log(`[Gemini Fallback] 폴백 모델(${AI_CONFIG.fallbackModel})로 재시도합니다.`);
-            const fallbackEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/${AI_CONFIG.fallbackModel}:generateContent?key=${apiKey}`;
-            const fallbackRes = await fetch(fallbackEndpoint, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                systemInstruction: { parts: [{ text: systemInstruction }] },
-                contents,
-                generationConfig: { maxOutputTokens: AI_CONFIG.parameters.maxOutputTokens }
-              })
-            });
-            const fallbackData = await fallbackRes.json();
-            if (!fallbackRes.ok) {
-              console.warn(`[Gemini Fallback Error] 상태 코드 ${fallbackRes.status}:`, fallbackData);
-              throw new Error(fallbackData.error?.message || 'Gemini 폴백 호출 실패');
-            }
-            replyText = (fallbackData.candidates?.[0]?.content?.parts || [])
-              .filter(p => !p.thought && typeof p.text === 'string')
-              .map(p => p.text)
-              .join('');
-            if (!replyText.trim()) {
-              throw new Error('Gemini 폴백 응답이 비어 있습니다.');
-            }
-          } else {
-            throw new Error(errData.error?.message || 'Gemini API 호출 실패');
-          }
-        } else {
-          const geminiData = await geminiRes.json();
-          const candidate = geminiData.candidates?.[0];
-          // 추론(thought: true) 파트는 학생에게 보내지 않고 답변 텍스트만 이어 붙임
-          replyText = (candidate?.content?.parts || [])
-            .filter(p => !p.thought && typeof p.text === 'string')
-            .map(p => p.text)
-            .join('');
-          if (!replyText.trim()) {
-            throw new Error(`Gemini 응답이 비어 있습니다 (finishReason: ${candidate?.finishReason || 'unknown'})`);
-          }
-          if (candidate?.finishReason === 'MAX_TOKENS') {
-            console.warn('[Gemini Warning] 출력 한도 도달로 응답이 잘렸을 수 있습니다.');
-          }
-        }
       } catch (callErr) {
-        console.error('[Gemini Call Exception]:', callErr.message);
-        // 안전 폴백 응답: 학생 발화를 인용하지 않는 짧은 중립 문장 (템플릿 반복 방지)
-        replyText = '지금은 대답을 떠올리는 데 잠시 문제가 생겼어요. 잠시 뒤에 다시 한번 이야기 나눠 볼까요?';
+        // 실패: 턴을 소모하지 않고, 클라이언트가 재시도할 수 있도록 503 + 전용 코드 반환
+        console.error(`[Gemini Failed] status=${callErr.status} ${callErr.message}`);
+        await SessionStore.clearLastMessage(sessionId);
+        return res.status(503).json({
+          success: false,
+          error: 'ACTOR_UNAVAILABLE',
+          message: '배우가 지금 잠시 응답하지 못했어요. 대화 횟수는 차감되지 않았으니 잠시 후 다시 시도해 주세요.',
+          retryable: true
+        });
       }
     } else {
       // 로컬 개발 시 API 키 미설정인 경우 심층 모의 응답
@@ -283,7 +325,7 @@ B. 답변은 대체로 2문장 내외, 길어도 3문장 이내로 짧고 간결
       replyText = `(뫼르소 역 배우) "${trimmedMessage}"라고 하신 부분이 인상적이에요. 저도 대본을 분석하면서 ${dilemmaSnippet} ${probeQuestion}`;
     }
 
-    // 9. 검증 완료 후 턴 수 원자적 증가
+    // 9. 응답이 성공했을 때만 턴 수 증가
     const newSceneTurns = await SessionStore.incrementSceneTurns(sessionId, sceneId);
     const newTotalTurns = await SessionStore.incrementTotalTurns(sessionId);
 

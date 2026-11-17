@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Send, AlertCircle, Sparkles } from 'lucide-react';
 
-export default function ChatInput({ onSendMessage, isLoading, isLimitReached, turnNotice }) {
+export default function ChatInput({ onSendMessage, isLoading, isLimitReached, turnNotice, canRetry = false, onRetry }) {
   const [inputText, setInputText] = useState('');
   const maxLength = 300;
 
@@ -34,6 +34,17 @@ export default function ChatInput({ onSendMessage, isLoading, isLimitReached, tu
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-2">
+          {canRetry && !isLoading && (
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={onRetry}
+                className="px-3 py-1.5 rounded-lg bg-cinema-gold hover:bg-amber-400 text-cinema-950 text-xs font-sans font-bold transition-all"
+              >
+                같은 내용으로 다시 보내기
+              </button>
+            </div>
+          )}
           <div className="relative flex items-center">
             <input
               type="text"

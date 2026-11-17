@@ -1,11 +1,15 @@
 // api/utils/sessionStore.js
 // 세션 턴 수, 전체 누적 발화, 레이트 리밋 추적 모듈
 // Upstash Redis (환경변수 설정 시) 또는 로컬 인메모리 폴백 지원
+// 모든 Upstash 호출은 REDIS_TIMEOUT_MS 안에 응답하지 않으면 인메모리 폴백으로 넘어갑니다.
 
 const inMemoryStore = new Map();
+const REDIS_TIMEOUT_MS = 3000;
+
+const redisTimeout = () => AbortSignal.timeout(REDIS_TIMEOUT_MS);
 
 /**
- * 키 값 가져오기
+ * 키 값 가져오기 (정수 카운터)
  */
 async function getRedisValue(key) {
   const url = process.env.UPSTASH_REDIS_REST_URL;
@@ -14,7 +18,8 @@ async function getRedisValue(key) {
   if (url && token) {
     try {
       const res = await fetch(`${url}/get/${key}`, {
-        headers: { Authorization: `Bearer ${token}` }
+        headers: { Authorization: `Bearer ${token}` },
+        signal: redisTimeout()
       });
       const data = await res.json();
       return data.result ? parseInt(data.result, 10) : 0;
@@ -45,7 +50,8 @@ async function incrRedisValue(key, ttlSec = 86400) {
         body: JSON.stringify([
           ['INCR', key],
           ['EXPIRE', key, ttlSec]
-        ])
+        ]),
+        signal: redisTimeout()
       });
       const data = await res.json();
       return data[0]?.result ? parseInt(data[0].result, 10) : 1;
@@ -70,11 +76,12 @@ async function setRedisString(key, value, ttlSec = 3600) {
   if (url && token) {
     try {
       await fetch(`${url}/set/${key}/${encodeURIComponent(value)}?ex=${ttlSec}`, {
-        headers: { Authorization: `Bearer ${token}` }
+        headers: { Authorization: `Bearer ${token}` },
+        signal: redisTimeout()
       });
       return;
     } catch (err) {
-      console.warn('[Redis Warning] Upstash 저장 실패:', err.message);
+      console.warn('[Redis Warning] Upstash 저장 실패, 인메모리 폴백 사용:', err.message);
     }
   }
 
@@ -91,7 +98,8 @@ async function getRedisString(key) {
   if (url && token) {
     try {
       const res = await fetch(`${url}/get/${key}`, {
-        headers: { Authorization: `Bearer ${token}` }
+        headers: { Authorization: `Bearer ${token}` },
+        signal: redisTimeout()
       });
       const data = await res.json();
       return data.result ? decodeURIComponent(data.result) : null;
@@ -101,6 +109,28 @@ async function getRedisString(key) {
   }
 
   return inMemoryStore.get(key) || null;
+}
+
+/**
+ * 키 삭제
+ */
+async function delRedisValue(key) {
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+
+  if (url && token) {
+    try {
+      await fetch(`${url}/del/${key}`, {
+        headers: { Authorization: `Bearer ${token}` },
+        signal: redisTimeout()
+      });
+      return;
+    } catch (err) {
+      console.warn('[Redis Warning] Upstash 삭제 실패, 인메모리 폴백 사용:', err.message);
+    }
+  }
+
+  inMemoryStore.delete(key);
 }
 
 export const SessionStore = {
@@ -140,5 +170,10 @@ export const SessionStore = {
     }
     await setRedisString(key, message.trim(), 600);
     return true; // 정상
+  },
+
+  // AI 응답 실패 시 직전 발화 기록을 지워, 같은 문장을 다시 보낼 수 있게 함
+  async clearLastMessage(sessionId) {
+    await delRedisValue(`lastmsg:${sessionId}`);
   }
 };
