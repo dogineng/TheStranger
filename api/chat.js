@@ -111,10 +111,15 @@ async function generateWithFallback({ apiKey, primaryModel, body, fallbackBody }
       console.log(`[Gemini Fallback] 기본 모델(${primaryModel}) 실패, 폴백 모델(${step.model})로 전환합니다.`);
     }
     for (let i = 0; i < step.attempts; i++) {
+      const startedAt = Date.now();
       try {
-        return await callGemini({ apiKey, model: step.model, body: step.body });
+        const text = await callGemini({ apiKey, model: step.model, body: step.body });
+        // 집계용 한 줄 로그: 모델/시도/결과/소요 시간
+        console.log(`[Gemini Metric] result=OK model=${step.model} attempt=${i + 1} ms=${Date.now() - startedAt}`);
+        return text;
       } catch (err) {
         lastErr = err;
+        console.log(`[Gemini Metric] result=FAIL kind=${err.status} model=${step.model} attempt=${i + 1} ms=${Date.now() - startedAt}`);
         console.warn(`[Gemini Error] model=${step.model} status=${err.status} attempt=${i + 1}: ${err.message}`);
         if (!FALLBACK_RETRYABLE.has(err.status)) {
           throw err; // 인증/요청 오류: 다른 모델로도 같은 결과이므로 중단
@@ -321,6 +326,7 @@ B. 답변은 대체로 2문장 내외, 길어도 3문장 이내로 짧고 간결
       } catch (callErr) {
         // 실패: 턴을 소모하지 않고, 클라이언트가 재시도할 수 있도록 503 + 전용 코드 반환
         console.error(`[Gemini Failed] status=${callErr.status} ${callErr.message}`);
+        console.log(`[Request Result] outcome=ACTOR_UNAVAILABLE sceneTurnsBefore=${currentSceneTurns} turnCharged=false`);
         await SessionStore.clearLastMessage(sessionId);
         return res.status(503).json({
           success: false,
@@ -341,6 +347,7 @@ B. 답변은 대체로 2문장 내외, 길어도 3문장 이내로 짧고 간결
     // 9. 응답이 성공했을 때만 턴 수 증가
     const newSceneTurns = await SessionStore.incrementSceneTurns(sessionId, sceneId);
     const newTotalTurns = await SessionStore.incrementTotalTurns(sessionId);
+    console.log(`[Request Result] outcome=OK sceneTurnsAfter=${newSceneTurns} turnCharged=true`);
 
     return res.status(200).json({
       success: true,

@@ -43,11 +43,11 @@ export default function ActorChatModal({
     setFailedText(null);
     setIsLoading(true);
 
-    // 2. 서버리스 API 호출
+    // 2. 서버리스 API 호출 (안내 말풍선(system)은 대화 맥락이 아니므로 제외)
     const result = await sendActorMessage({
       sceneId,
       userMessage: text,
-      chatHistory: baseMessages,
+      chatHistory: baseMessages.filter(m => m.role === 'user' || m.role === 'actor'),
       previousSummaries
     });
 
