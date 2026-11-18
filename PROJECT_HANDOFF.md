@@ -1,7 +1,7 @@
 # THE STRANGER: SCENE 1 - 프로젝트 인수인계 문서
 
 > 기준 시점: 2026-11-18 (2026-11-08 기준 내용은 보존, 11-18 변경분은 12장/13장 참고)
-> 최신 커밋: ed46331 (origin/master 푸시 완료, 2026-11-18). 이전 기준 커밋: 9bb3ee5 (2026-11-18), 0aae3d7 (2026-11-13)
+> 최신 커밋: 05a9fdc (origin/master 푸시 완료, 2026-11-18). 이전 기준 커밋: ed46331 (2026-11-18), 0aae3d7 (2026-11-13)
 > 제출용 사본: C:\Users\123\Desktop\TheStranger_submission (2026-11-08 생성, .env/node_modules/인게임이미지 제외)
 > 작업 경로: C:/antigravity/TheStranger
 > 확인 원칙: 파일, git 상태, 검증 스크립트 결과로 확인한 항목만 완료로 표시. 확인하지 못한 항목은 "미확인" 또는 "확인 필요"로 표시.
@@ -63,7 +63,8 @@
 - [x] npm run build 통과 (2026-11-08, 종료 코드 0)
 
 ### 3-2. 구현되었으나 실호출 검증 미완료
-- [~] Gemini 응답 분량(대체로 2문장 내외): 2026-11-07 실호출에서 135~148자 확인. 이후 로컬 키 403으로 재검증 불가
+- [x] Gemini 응답 분량: 2026-11-18 프롬프트 변경으로 3~4문장, 5문장 이상 금지 (b93f407). 로컬 직접 호출 4개 장면 측정으로 확인 (배포 후 실제 대화 길이는 미확인)
+- [x] 응답 문체: 쉼표/따옴표 최소화, 어미 반복 금지, 맞장구("~하셨군요") 금지, 학생 말의 핵심어 하나만 사용 (75cd064, b93f407, 05a9fdc). 로컬 측정 기준
 - [~] 대화 5턴 한도와 오류 처리: 코드 존재, 실호출 검증 안 함
 - [~] 429/503 재시도(2초 후 1회): 구현됨. 효과 미확인 (무료 한도 리셋 약 27초보다 짧음)
 
@@ -83,6 +84,10 @@
 ### 4-1. 최근 커밋 (최신순)
 | 커밋 | 내용 |
 | :--- | :--- |
+| 05a9fdc | feat: respond to student lines with a key word instead of echoing them (2026-11-18) |
+| b93f407 | feat: shorten actor replies to 3-4 sentences and drop routine acting dilemmas (2026-11-18) |
+| 75cd064 | feat: make actor replies longer and more varied, avoid commas and quotes (2026-11-18) |
+| a5316c6 | docs: update handoff with model switch, truncation handling, and 429 quota findings (2026-11-18) |
 | ed46331 | docs: update .env.example model defaults to current configuration (2026-11-18) |
 | 9f675aa | docs: record output truncation handling in handoff (2026-11-18, 이전 세션 미커밋 문서 변경 포함) |
 | e35e717 | feat: keep only complete sentences when Gemini output is truncated (2026-11-18) |
@@ -107,9 +112,9 @@
 | 5fa61c4 | docs: record Upstash placeholder config and gemini log investigation |
 | 7ffbca7 | docs: sync handoff/plan with model config, remove unused output token setting |
 
-- 2026-11-18 기준 origin/master(ed46331)와 동기화
+- 2026-11-18 기준 origin/master(05a9fdc)와 동기화
 - 강제 푸시나 이력 수정은 하지 않음
-- 커밋하지 않은 로컬 변경: README.md (이전 세션 변경, 내용 확인 필요). PROJECT_HANDOFF.md는 9f675aa에 포함됨. 이번 갱신분(13-8 등)은 아직 커밋 전
+- 커밋하지 않은 로컬 변경: README.md (이전 세션 변경, 내용 확인 필요). PROJECT_HANDOFF.md 갱신분은 이 문서 작업 직후 커밋 예정
 
 ### 4-2. 커밋하지 않는 로컬 항목 (의도적, 미추적)
 | 항목 | 설명 |
@@ -142,7 +147,8 @@
 - src/data/fallbackActorLines.json: AI 응답 전부 실패 시 사용하는 준비된 대사 5종 (커밋 eb36afa)
 - api/config/rateLimitConfig.js: 장면당 5턴, 세션 25턴, 글자 수/빈도 제한
 - api/utils/sessionStore.js: Upstash Redis REST 및 인메모리 스토어
-- api/chat.js: Gemini 프록시. 기본 모델 2회 시도(1.5초 간격) 후 폴백 1회, 호출당 15초 타임아웃, 추론 파트 제외, MAX_TOKENS 잘린 응답은 완결 문장만 사용(완결 문장 없으면 TRUNCATED로 재시도), 전부 실패 시 준비된 대사를 200(source=fallback)으로 반환, 시도별 [Gemini Metric] 로그
+- api/chat.js: Gemini 프록시. 기본 모델 2회 시도(1.5초 간격) 후 폴백 1회, 호출당 15초 타임아웃, 추론 파트 제외, MAX_TOKENS 잘린 응답은 완결 문장만 사용(완결 문장 없으면 TRUNCATED로 재시도), 전부 실패 시 준비된 대사를 200(source=fallback)으로 반환, 시도별 [Gemini Metric] 로그. 배우 시스템 프롬프트는 이 파일에 하드코딩되어 있음 (아래 13-9 참고)
+- src/data/actorPrompt.json: 배우 페르소나, 장면별 연기 딜레마/관점/오프닝 질문. 시스템 프롬프트의 장면 정보로 사용됨. 단, 내부 규칙 문구(대체로 2문장 내외)는 chat.js 프롬프트와 불일치 (13-9 참고)
 - src/data/scenes/: 장면 JSON 5종 (관찰자 선택지 포함)
 - src/data/actorPrompt.json: 배우 페르소나, 장면별 오프닝 질문
 - src/data/readingQuestions.json: 최종 감상 기록 질문 (3문항)
@@ -174,7 +180,7 @@
 | 변수 | 필수 여부 | 설명 | 현재 상태 |
 | :--- | :--- | :--- | :--- |
 | GEMINI_API_KEY | 실사용 시 필수 | 서버 전용. 미설정 시 로컬 모의 응답 | 로컬 .env에 값 존재. 2026-11-07 403 기록, 재확인 필요 |
-| GEMINI_MODEL_NAME | 선택 | 기본 gemini-3.5-flash-lite. 2026-11-18 로그에 gemini-3.5-flash가 찍혀 Vercel에 이전 값이 남아 있을 가능성 있음 | Vercel Production 값을 gemini-3.5-flash-lite로 수정 후 Redeploy 필요 (사용자 작업 여부 확인 필요). 값은 시크릿이라 읽을 수 없음 |
+| GEMINI_MODEL_NAME | 선택 | 기본 gemini-3.5-flash-lite | 확인됨 (2026-11-18 11:00, 11:02 Production 로그에서 model=gemini-3.5-flash-lite OK). 값은 시크릿이라 직접 읽지 않음 |
 | UPSTASH_REDIS_REST_URL | 선택 | 분산 세션 저장소 | 로컬 .env에 값 존재. 실제 연결 확인 필요 |
 | UPSTASH_REDIS_REST_TOKEN | 선택 | 위와 동일 | 로컬 .env에 값 존재. 실제 연결 확인 필요 |
 
@@ -206,8 +212,10 @@
 ## 9. 해결한 문제 요약
 
 - 이미지 누락 경고: 플레이스홀더 생성 후 실제 이미지로 교체
-- 응답 잘림과 추론 문장 노출: maxOutputTokens 1024, thinkingLevel minimal, thought 파트 제외
-- 분량 기준: 정확히 2문장/150자 -> 대체로 2문장 내외
+- 응답 잘림과 추론 문장 노출: maxOutputTokens 1024 -> 2048 (a3cd68f), thinkingLevel minimal, thought 파트 제외, MAX_TOKENS 잘림은 완결 문장만 사용 (e35e717)
+- 분량 기준 변경 이력: 정확히 2문장/150자 -> 대체로 2문장 내외 -> 3~4문장 (b93f407)
+- 맞장구 표현과 쉼표/따옴표 과다 사용으로 인한 기계적 느낌: 프롬프트 수정 (75cd064, b93f407, 05a9fdc)
+- 연기 고민이 매번 나오는 작위적 느낌: 매번 넣지 않도록 변경 (b93f407)
 - 폴백 템플릿 반복: 학생 발화 인용 제거, 중립 문장으로 교체
 - 감상 기록 PNG 잘림: 높이 자동 계산
 - 배우 표기: "민우" -> "뫼르소 역 배우"
@@ -233,6 +241,10 @@
 | gemini-2.5-flash 404 (신규 사용자 제공 중단) | 해결 (2026-11-18) | 폴백을 gemini-3.8-flash로 변경 (ad4b1d1) |
 | gemini-3.8-flash의 thinkingLevel minimal 거부 (400) | 해결 (2026-11-18) | 폴백 본문에서 thinkingConfig 제외 (ad4b1d1). 기본 모델은 기존 설정 유지 |
 | 과부하 발생 빈도와 시간대별 차이 | 미확인 | [Gemini Metric] 로그로 집계 예정 (9bb3ee5) |
+| 무료 일일 한도(RPD) 초과 | 발생 이력 있음 (2026-11-18 10:37). 모델별 한도 표 기준 Gemini 3.6 Flash 28/20, Gemini 3 Flash 21/20 초과. 기본 모델 3.5 Flash Lite는 7/500으로 여유 있음 | 폴백 gemini-3-flash-preview가 한도 초과 상태. 13-8 참고 |
+| 폴백 모델 gemini-3-flash-preview 응답 품질 | 미확인 | 기본 모델 변경으로 폴백 사용 빈도는 낮음. 한도 초과 상태라 실사용 여부 미확인 |
+| 배우 응답 길이/문체 실제 대화 확인 | 미확인 (로컬 측정만 완료) | 배포 후 실제 대화에서 3~4문장, 맞장구 없음 여부 확인 필요 |
+| 프롬프트 규칙 불일치 (actorPrompt.json 2문장 문구, CONTENT_CUSTOMIZATION_GUIDE.md 2문장 문구) | 미수정 | chat.js 실제 적용 프롬프트는 3~4문장 기준. 문서/데이터 문구 정리 필요 (13-9) |
 | 재시도 버튼 실제 동작, 실패 시 턴 미차감 | 미확인 | 실제 과부하 상황에서 배포 후 검증 필요 |
 | 옛 주소 the-stranger-cja5.vercel.app 접속 가능 여부 | 확인 필요 | 도메인 추가 방식으로 전환 후 상태 미확인 |
 | the-stranger-old의 GitHub 연결 해제 및 삭제 여부 | 확인 필요 | 사용자 작업 여부 미확인. 삭제는 보류 |
@@ -282,7 +294,8 @@
 - 2026-11-18: Gemini 503/TIMEOUT 대응. 재시도/폴백/턴 미차감/재시도 버튼 추가 (커밋 e6cbd87)
 - 2026-11-18: 폴백 모델 gemini-2.5-flash 404 확인 후 gemini-3.8-flash로 변경. thinkingLevel minimal 거부 확인 후 폴백 본문에서 제외 (커밋 ad4b1d1)
 - 2026-11-18: 시도별 [Gemini Metric], [Request Result] 로그 추가, 실패 안내가 서버 전송 기록에 섞이지 않도록 수정 (커밋 9bb3ee5)
-- 2026-11-18: 기본 모델/폴백/타임아웃/maxDuration 변경은 하지 않기로 결정. 과부하 빈도 관찰 후 재결정
+- 2026-11-18: 기본 모델/폴백/타임아웃/maxDuration 변경은 하지 않기로 결정. 과부하 빈도 관찰 후 재결정 (이후 13-8에서 기본 모델을 flash-lite로 변경해 이 결정은 대체됨)
+- 2026-11-18: 대화 응답 품질 조정 (프롬프트만 변경, 모델 설정은 그대로). 13-9 참고
 
 ---
 
@@ -294,7 +307,7 @@
 - 두 프로젝트 모두 GitHub `dogineng/TheStranger`에 연결되어 있었음. 푸시 시 자동 배포가 중복 발생할 수 있으므로 옛 프로젝트 연결 해제 여부를 반드시 확인
 - 현재 운영 배포 주소: https://the-stranger.vercel.app (고정 도메인으로 사용)
 - 옛 주소: https://the-stranger-cja5.vercel.app (접속 가능 여부 확인 필요)
-- 최신 푸시 커밋: 9bb3ee5 (origin/master 푸시 완료). Production 반영 여부는 확인 필요 (배포 로그의 [Gemini Metric] 줄 존재 여부로 확인 가능)
+- 최신 푸시 커밋: 05a9fdc (origin/master 푸시 완료). 9bb3ee5 이후 변경의 Production 반영은 배포 로그로 확인 필요
 
 ### 13-2. Gemini API 설정 현황
 - 기본 모델: gemini-3.5-flash-lite (2026-11-18 변경, 커밋 2ac2815). 이전 gemini-3.5-flash는 과부하로 15초 내 응답 실패
@@ -350,6 +363,24 @@
 6. 장면 진행, 독서 기록, 내보내기 기능에 문제가 없는지 확인
 7. 실제 Production 배포 주소(https://the-stranger.vercel.app)에서 최종 시연 테스트
 
+### 13-9. 배우 응답 문체/길이 조정 (2026-11-18, 프롬프트만 변경)
+- 변경 대상: api/chat.js의 systemInstruction (하드코딩). 모델 설정(온도, topP, thinkingLevel, maxOutputTokens)은 변경 없음
+- 커밋 순서:
+  - 75cd064: 답변 4~5문장, 6문장 이상 금지. 쉼표/따옴표 최소화. 어미 반복 금지
+  - b93f407: 답변 3~4문장으로 축소. 연기 고민은 매번 넣지 않고 자연스러울 때만 한 문장
+  - 05a9fdc: 학생 말에 맞장구("~하셨군요", "~라고 하셨는데") 금지. 학생 말의 핵심어 하나만 섞어 쓰고 그 단어에서 떠오른 생각으로 이어가기
+- 로컬 측정 결과 (직접 호출, gemini-3.5-flash-lite, thinkingLevel minimal):
+  - 4개 장면(01, 03, 04, 05) 발화: 3문장, 쉼표/따옴표 0~1개, 맞장구 표현 0개
+  - 추가 4개 발화(장면 01, 02, 04, 05): 모두 3문장, 쉼표/따옴표 0~1개
+- 알려진 한계:
+  - scene05 같은 "학생이 헷갈려함" 발화는 학생 질문에 직접 답하지 않고 배우 해석으로 넘어가는 경향
+  - 장면 01/02 응답에 학생 말을 평가하는 듯한 반박 표현이 있음
+  - 연기 고민 표현("고민", "막막", "혼란")이 가끔 나옴. 완전히 막으려면 금지 문구 명시 필요 (미적용)
+- 아직 맞지 않는 문서/데이터:
+  - src/data/actorPrompt.json: "대체로 2문장 내외" 문구 (chat.js 프롬프트와 불일치)
+  - CONTENT_CUSTOMIZATION_GUIDE.md 184행: "대체로 2문장 내외" 문구
+  - PROJECT_PLAN.md 등 과거 계획 문서는 이력으로 보존
+
 ### 13-8. 2026-11-18 후반 작업 (2ac2815 이후)
 - 모델 교체: 기본 gemini-3.5-flash-lite, 폴백 gemini-3-flash-preview. 직접 호출로 정상 응답 확인 (커밋 2ac2815)
 - 사용자 확인: 배포 후 대화 작동
@@ -357,7 +388,10 @@
 - 429 일일 무료 한도 초과 발생 (로그 2026-11-18 10:37). gemini-3.5-flash와 gemini-3-flash-preview 모두 같은 키의 한도를 공유해 모델 교체로 해결되지 않음. 재시도 가능 시각은 약 6시간 뒤로 표시됨
   - 대응: Google AI Studio에서 키의 한도와 결제 상태 확인. 시연 전 결제 설정 또는 키 교체 결정 필요
 - .env.example을 현재 설정(기본 gemini-3.5-flash-lite, 폴백 gemini-3-flash-preview)에 맞게 수정 (ed46331). 예시 파일이라 실제 동작에는 영향 없음
-- 남은 조치: Vercel Production의 GEMINI_MODEL_NAME 값 확인 및 수정 후 Redeploy, 배포 로그에서 model=gemini-3.5-flash-lite 확인
+- Vercel Production GEMINI_MODEL_NAME 수정 후 Redeploy 완료로 보임. 11:00, 11:02 로그에서 model=gemini-3.5-flash-lite OK (1387ms, 868ms) 확인
+- 남은 확인: 시연 중 flash-lite에서 503/TIMEOUT이 나오는지. 나오면 폴백 모델 재검토 (gemini-3-flash-preview는 일일 한도 초과 상태, 표 기준 21/20)
+- 시연 전 준비: 테스트 호출은 최소화 (무료 한도 공유). 결제 설정 또는 한도 확인은 사용자가 AI Studio에서 직접 확인
+- 커밋 기록: 9f675aa (잘림 대응 문서), a5316c6 (모델 전환 문서), ed46331 (.env.example), 05a9fdc (프롬프트 최종)
 
 ### 13-7. 다음 작업자가 먼저 할 일
 - Vercel Production 로그에서 `[Gemini Metric]`, `[Request Result]` 라인을 시간대별로 집계 (과부하 빈도)
