@@ -4,11 +4,13 @@
 export const AI_CONFIG = {
   // 환경변수 GEMINI_MODEL_NAME이 지정되어 있으면 최우선 적용.
   // 개발 시점 기준 구글 AI 스튜디오 정식 지원 모델인 gemini-2.5-flash를 기본 모델로 권장
-  defaultModel: process.env.GEMINI_MODEL_NAME || 'gemini-3.5-flash',
+  defaultModel: process.env.GEMINI_MODEL_NAME || 'gemini-3.5-flash-lite',
   
   // API 지원 모델 화이트리스트 (구글 Gemini API 호환성 목록, 2026-11-07 확인)
   supportedModels: [
+    'gemini-3.5-flash-lite',
     'gemini-3.5-flash',
+    'gemini-3-flash-preview',
     'gemini-3.8-flash',
     'gemini-2.5-flash',
     'gemini-2.5-pro',
@@ -16,7 +18,7 @@ export const AI_CONFIG = {
   ],
 
   // API 404/미지원 오류 발생 시 안전 복구용 폴백 모델
-  fallbackModel: 'gemini-3.8-flash',
+  fallbackModel: 'gemini-3-flash-preview',
 
   // 텍스트 생성 하이퍼파라미터
   parameters: {
