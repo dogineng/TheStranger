@@ -7,6 +7,20 @@ import { SessionStore } from './utils/sessionStore.js';
 import fs from 'fs';
 import path from 'path';
 
+// 준비된 대사 로드 (AI 응답 실패 시 사용)
+let fallbackLinesData = null;
+function getFallbackLines() {
+  if (!fallbackLinesData) {
+    try {
+      const p = path.join(process.cwd(), 'src', 'data', 'fallbackActorLines.json');
+      fallbackLinesData = JSON.parse(fs.readFileSync(p, 'utf-8')).lines;
+    } catch (e) {
+      fallbackLinesData = ['그 생각을 조금 더 들려주실 수 있을까요?'];
+    }
+  }
+  return fallbackLinesData;
+}
+
 // 프롬프트 데이터 로드
 let actorPromptData = null;
 function getActorPrompt() {
@@ -324,15 +338,20 @@ B. 답변은 대체로 2문장 내외, 길어도 3문장 이내로 짧고 간결
           fallbackBody
         });
       } catch (callErr) {
-        // 실패: 턴을 소모하지 않고, 클라이언트가 재시도할 수 있도록 503 + 전용 코드 반환
+        // 실패: 준비된 대사로 대화를 이어가고, 턴은 차감하지 않음
         console.error(`[Gemini Failed] status=${callErr.status} ${callErr.message}`);
-        console.log(`[Request Result] outcome=ACTOR_UNAVAILABLE sceneTurnsBefore=${currentSceneTurns} turnCharged=false`);
+        console.log(`[Request Result] outcome=FALLBACK_LINE sceneTurnsBefore=${currentSceneTurns} turnCharged=false`);
         await SessionStore.clearLastMessage(sessionId);
-        return res.status(503).json({
-          success: false,
-          error: 'ACTOR_UNAVAILABLE',
-          message: '배우가 지금 잠시 응답하지 못했어요. 대화 횟수는 차감되지 않았으니 잠시 후 다시 시도해 주세요.',
-          retryable: true
+        const lines = getFallbackLines();
+        const line = lines[Math.floor(Math.random() * lines.length)];
+        return res.status(200).json({
+          success: true,
+          source: 'fallback',
+          reply: line,
+          currentSceneTurns,
+          maxTurnsPerScene: RATE_LIMIT_CONFIG.maxTurnsPerScene,
+          totalSessionTurns,
+          maxTotalTurns: RATE_LIMIT_CONFIG.maxTotalTurnsPerSession
         });
       }
     } else {

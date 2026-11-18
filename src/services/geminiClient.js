@@ -66,6 +66,7 @@ export async function sendActorMessage({
 
     return {
       success: true,
+      source: data.source || 'ai',
       reply: data.reply,
       currentSceneTurns: data.currentSceneTurns,
       maxTurnsPerScene: data.maxTurnsPerScene,

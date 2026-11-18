@@ -54,7 +54,11 @@ export default function ActorChatModal({
     setIsLoading(false);
 
     if (result.success) {
-      setMessages(prev => [...prev, { role: 'actor', content: result.reply }]);
+      // 준비된 대사(fallback)는 AI 응답과 구분해서 표시
+      setMessages(prev => [
+        ...prev,
+        { role: 'actor', content: result.reply, prepared: result.source === 'fallback' }
+      ]);
       if (typeof result.currentSceneTurns === 'number') {
         setSceneTurns(result.currentSceneTurns);
       }

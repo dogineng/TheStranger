@@ -52,6 +52,9 @@ export default function ChatHistory({ messages = [], isLoading = false }) {
                   <span className="text-cinema-gold flex items-center gap-1">
                     <Sparkles className="w-3 h-3" />
                     <span>뫼르소 역 배우</span>
+                    {msg.prepared && (
+                      <span className="ml-1.5 px-1.5 py-px rounded bg-slate-700/60 text-slate-300 text-[10px] font-normal">준비된 대사</span>
+                    )}
                   </span>
                 ) : (
                   <span className="text-cyan-400">나 (관찰자)</span>
