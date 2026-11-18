@@ -52,9 +52,22 @@ const GEMINI_TIMEOUT_MS = 15000;
 // 같은 모델 재시도 전 대기 시간
 const SAME_MODEL_RETRY_DELAY_MS = 1500;
 // 같은 모델을 다시 시도하고, 이후 폴백 모델로 넘어갈 가치가 있는 상태 코드
-const FALLBACK_RETRYABLE = new Set([404, 429, 500, 503, 504, 'TIMEOUT', 'NETWORK', 'EMPTY']);
+const FALLBACK_RETRYABLE = new Set([404, 429, 500, 503, 504, 'TIMEOUT', 'NETWORK', 'EMPTY', 'TRUNCATED']);
 
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+/**
+ * 출력 한도로 잘린 응답에서 완결된 문장만 남깁니다.
+ * 문장 종결 부호(. ? ! …)로 끝나는 마지막 지점까지만 사용합니다.
+ * 완결된 문장이 하나도 없으면 null을 반환합니다.
+ */
+function trimToCompleteSentences(text) {
+  const match = [...text.matchAll(/[.?!…](?=\s|$|["'”’)\]])/g)];
+  if (match.length === 0) return null;
+  const last = match[match.length - 1];
+  const trimmed = text.slice(0, last.index + 1).trim();
+  return trimmed || null;
+}
 
 /**
  * Gemini generateContent 1회 호출.
@@ -104,7 +117,15 @@ async function callGemini({ apiKey, model, body }) {
     throw err;
   }
   if (candidate?.finishReason === 'MAX_TOKENS') {
-    console.warn('[Gemini Warning] 출력 한도 도달로 응답이 잘렸을 수 있습니다.');
+    // 출력 한도로 잘린 응답: 완결된 문장만 사용. 완결 문장이 없으면 다음 시도로 넘김
+    const complete = trimToCompleteSentences(text);
+    console.warn(`[Gemini Truncated] model=${model} 원문 ${text.length}자, 완결 문장 ${complete ? complete.length + '자 사용' : '없음'}`);
+    if (!complete) {
+      const err = new Error('Gemini 응답이 출력 한도에서 잘렸고 완결된 문장이 없습니다.');
+      err.status = 'TRUNCATED';
+      throw err;
+    }
+    return complete;
   }
   return text;
 }
