@@ -24,7 +24,7 @@ export const AI_CONFIG = {
   parameters: {
     temperature: 0.7,
     topP: 0.85,
-    maxOutputTokens: 1024, // 추론 토큰이 출력 한도를 소진해 답변이 잘리는 것을 막기 위해 여유 확보
+    maxOutputTokens: 2048, // 추론 토큰이 출력 한도를 소진해 답변이 잘리는 것을 막기 위해 여유 확보
     thinkingLevel: 'minimal' // 2문장짜리 답변에는 깊은 추론이 필요 없으므로 최소화
   }
 };
